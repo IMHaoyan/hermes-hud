@@ -58,28 +58,28 @@ class OverviewPanel(Static):
         dr = s.sessions.date_range
         if dr[0]:
             days_active = (dr[1] - dr[0]).days + 1
-            date_str = f"{dr[0]:%b %d} → {dr[1]:%b %d} ({days_active} days)"
+            date_str = f"{dr[0]:%b %d} → {dr[1]:%b %d} ({days_active}天)"
         else:
-            date_str = "no sessions"
+            date_str = "无会话"
             days_active = 0
 
-        yield Static(f"[bold]☤ HERMES SELF-IMPROVEMENT HUD[/bold]")
+        yield Static(f"[bold]☤ HERMES 自我提升仪表盘[/bold]")
         yield Static("")
         yield Static(
             f"  [bold cyan]{s.config.provider}[/bold cyan]/{s.config.model} "
-            f"│ backend: {s.config.backend} "
-            f"│ toolsets: {', '.join(s.config.toolsets)}"
+            f"│ 后端: {s.config.backend} "
+            f"│ 工具集: {', '.join(s.config.toolsets)}"
         )
         yield Static("")
         yield Static(
-            f"  [bold]{s.sessions.total_sessions}[/bold] sessions │ "
-            f"[bold]{s.sessions.total_messages}[/bold] messages │ "
-            f"[bold]{s.sessions.total_tool_calls}[/bold] tool calls │ "
-            f"[bold]{s.skills.total}[/bold] skills │ "
+            f"  [bold]{s.sessions.total_sessions}[/bold] 会话 │ "
+            f"[bold]{s.sessions.total_messages}[/bold] 消息 │ "
+            f"[bold]{s.sessions.total_tool_calls}[/bold] 工具调用 │ "
+            f"[bold]{s.skills.total}[/bold] 技能 │ "
             f"{date_str}"
         )
         yield Static("")
 
         # Memory capacity
-        yield CapacityBar("MEMORY ", s.memory.total_chars, s.memory.max_chars)
-        yield CapacityBar("USER   ", s.user.total_chars, s.user.max_chars)
+        yield CapacityBar("内存  ", s.memory.total_chars, s.memory.max_chars)
+        yield CapacityBar("用户  ", s.user.total_chars, s.user.max_chars)

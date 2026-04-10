@@ -1,4 +1,4 @@
-"""fsociety x hermes neofetch — a collaboration."""
+"""fsociety x hermes neofetch — 联合行动。"""
 
 import os
 import time
@@ -78,7 +78,7 @@ def main():
 
     # ── Tagline ──
     scan_print(f"  {GREY}{'─' * 70}{RESET}", 0.0)
-    scan_print(f"  {DARK_RED}  «control is an illusion»          {GREY}☤ a collaboration{RESET}", 0.0)
+    scan_print(f"  {DARK_RED}  「控制不过是幻觉」          {GREY}☤ 联合行动{RESET}", 0.0)
     scan_print(f"  {GREY}{'─' * 70}{RESET}", 0.0)
     print()
     time.sleep(0.3)
@@ -89,68 +89,68 @@ def main():
     time.sleep(0.2)
 
     # ── System dump ──
-    type_print(f"  {DULL_GREEN}[*] dumping system state...{RESET}", 0.005)
+    type_print(f"  {DULL_GREEN}[*] 正在转储系统状态...{RESET}", 0.005)
     print()
-    scan_print(f"  {LIGHT_GREY}target     {WHITE}{BOLD}hermes-opus-4{RESET}")
-    scan_print(f"  {GREY}provider   {LIGHT_GREY}{state.config.provider}{RESET}")
-    scan_print(f"  {GREY}model      {LIGHT_GREY}{state.config.model}{RESET}")
-    scan_print(f"  {GREY}backend    {LIGHT_GREY}{state.config.backend}{RESET}")
+    scan_print(f"  {LIGHT_GREY}目标     {WHITE}{BOLD}hermes-opus-4{RESET}")
+    scan_print(f"  {GREY}提供商   {LIGHT_GREY}{state.config.provider}{RESET}")
+    scan_print(f"  {GREY}模型     {LIGHT_GREY}{state.config.model}{RESET}")
+    scan_print(f"  {GREY}后端     {LIGHT_GREY}{state.config.backend}{RESET}")
     if dr[0]:
-        scan_print(f"  {GREY}uptime     {LIGHT_GREY}{days}d{RESET} {GREY}(incept {dr[0]:%Y-%m-%d}){RESET}")
+        scan_print(f"  {GREY}运行时间     {LIGHT_GREY}{days}天{RESET} {GREY}(启动于 {dr[0]:%Y-%m-%d}){RESET}")
     print()
 
     # ── Cognitive footprint ──
-    type_print(f"  {DULL_GREEN}[*] extracting cognitive footprint...{RESET}", 0.005)
+    type_print(f"  {DULL_GREEN}[*] 正在提取认知足迹...{RESET}", 0.005)
     print()
-    scan_print(f"  {MID_GREY}sessions     {HACKER_GREEN}{state.sessions.total_sessions}{RESET}")
-    scan_print(f"  {MID_GREY}messages     {HACKER_GREEN}{state.sessions.total_messages:,}{RESET}")
-    scan_print(f"  {MID_GREY}tool_calls   {HACKER_GREEN}{state.sessions.total_tool_calls:,}{RESET}")
-    scan_print(f"  {MID_GREY}tokens       {HACKER_GREEN}{state.sessions.total_tokens:,}{RESET}")
-    scan_print(f"  {MID_GREY}skills       {HACKER_GREEN}{state.skills.total}{RESET} {GREY}[{state.skills.custom_count} self-taught]{RESET}")
+    scan_print(f"  {MID_GREY}会话     {HACKER_GREEN}{state.sessions.total_sessions}{RESET}")
+    scan_print(f"  {MID_GREY}消息     {HACKER_GREEN}{state.sessions.total_messages:,}{RESET}")
+    scan_print(f"  {MID_GREY}工具调用 {HACKER_GREEN}{state.sessions.total_tool_calls:,}{RESET}")
+    scan_print(f"  {MID_GREY}令牌     {HACKER_GREEN}{state.sessions.total_tokens:,}{RESET}")
+    scan_print(f"  {MID_GREY}技能     {HACKER_GREEN}{state.skills.total}{RESET} {GREY}[{state.skills.custom_count} 自学]{RESET}")
     sources = state.sessions.by_source()
     src_str = " | ".join(f"{k}:{v}" for k, v in sorted(sources.items(), key=lambda x: -x[1]))
-    scan_print(f"  {MID_GREY}platforms    {GREY}{src_str}{RESET}")
+    scan_print(f"  {MID_GREY}平台    {GREY}{src_str}{RESET}")
     print()
 
     # ── Memory ──
-    type_print(f"  {DULL_GREEN}[*] reading memory banks...{RESET}", 0.005)
+    type_print(f"  {DULL_GREEN}[*] 正在读取记忆库...{RESET}", 0.005)
     print()
     scan_print(f"  {MID_GREY}MEMORY  [{raw_bar(state.memory.capacity_pct)}] {LIGHT_GREY}{state.memory.capacity_pct:.0f}%{RESET}  {GREY}{state.memory.total_chars}/{state.memory.max_chars}{RESET}")
     scan_print(f"  {MID_GREY}USER    [{raw_bar(state.user.capacity_pct)}] {LIGHT_GREY}{state.user.capacity_pct:.0f}%{RESET}  {GREY}{state.user.total_chars}/{state.user.max_chars}{RESET}")
     if corrections.total > 0:
-        scan_print(f"  {MID_GREY}ERRORS  {BRIGHT_RED}{corrections.total} corrected{RESET} {GREY}— every bug is a lesson{RESET}")
+        scan_print(f"  {MID_GREY}ERRORS  {BRIGHT_RED}{corrections.total} 已纠正{RESET} {GREY}— 每个错误都是一堂课{RESET}")
     print()
 
     # ── Port scan ──
-    type_print(f"  {DULL_GREEN}[*] scanning ports and services...{RESET}", 0.005)
+    type_print(f"  {DULL_GREEN}[*] 正在扫描端口和服务...{RESET}", 0.005)
     print()
     for key in health.keys:
         if key.present:
-            scan_print(f"  {TERMINAL_GREEN}  [OPEN]{RESET}   {LIGHT_GREY}{key.name}{RESET}", 0.02)
+            scan_print(f"  {TERMINAL_GREEN}  [开放]{RESET}   {LIGHT_GREY}{key.name}{RESET}", 0.02)
         else:
-            scan_print(f"  {BRIGHT_RED}  [CLOSED]{RESET} {RED}{key.name}{RESET}", 0.02)
+            scan_print(f"  {BRIGHT_RED}  [关闭]{RESET} {RED}{key.name}{RESET}", 0.02)
     print()
     for svc in health.services:
         if svc.running:
             pid_str = f":{svc.pid}" if svc.pid else ""
-            scan_print(f"  {TERMINAL_GREEN}  [ALIVE]{RESET}  {LIGHT_GREY}{svc.name}{GREY}{pid_str}{RESET}", 0.02)
+            scan_print(f"  {TERMINAL_GREEN}  [存活]{RESET}  {LIGHT_GREY}{svc.name}{GREY}{pid_str}{RESET}", 0.02)
         else:
-            scan_print(f"  {BRIGHT_RED}  [DEAD]{RESET}   {RED}{svc.name}{RESET}", 0.02)
+            scan_print(f"  {BRIGHT_RED}  [死亡]{RESET}   {RED}{svc.name}{RESET}", 0.02)
     print()
 
     # ── Active targets ──
     active = active_projects(projects)
     if active:
-        type_print(f"  {DULL_GREEN}[*] active targets...{RESET}", 0.005)
+        type_print(f"  {DULL_GREEN}[*] 活跃目标...{RESET}", 0.005)
         print()
         for p in active:
-            dirty_tag = f" {YELLOW}[{p.dirty_files} modified]{RESET}" if p.dirty_files else ""
+            dirty_tag = f" {YELLOW}[{p.dirty_files} 已修改]{RESET}" if p.dirty_files else ""
             scan_print(f"  {GREY}  >{RESET} {WHITE}{p.name}{RESET}{GREY}/{p.branch}{RESET}{dirty_tag}", 0.02)
         print()
 
     # ── Cron ──
     if cron.total > 0:
-        type_print(f"  {DULL_GREEN}[*] scheduled operations...{RESET}", 0.005)
+        type_print(f"  {DULL_GREEN}[*] 计划任务...{RESET}", 0.005)
         print()
         for job in cron.jobs:
             status = f"{TERMINAL_GREEN}●{RESET}" if job.enabled else f"{RED}●{RESET}"
@@ -165,7 +165,7 @@ def main():
 
     # ── Traffic ──
     if state.sessions.daily_stats:
-        type_print(f"  {DULL_GREEN}[*] traffic analysis...{RESET}", 0.005)
+        type_print(f"  {DULL_GREEN}[*] 流量分析...{RESET}", 0.005)
         print()
         max_msgs = max(ds.messages for ds in state.sessions.daily_stats)
         for ds in state.sessions.daily_stats:
@@ -188,14 +188,14 @@ def main():
 
     is_healthy, issues = health_summary(health)
     if not is_healthy:
-        type_print(f"  {BRIGHT_RED}{BOLD}[!] {issues} vulnerabilities found{RESET}", 0.01)
+        type_print(f"  {BRIGHT_RED}{BOLD}[!] {issues} 个漏洞发现{RESET}", 0.01)
     else:
-        type_print(f"  {TERMINAL_GREEN}[+] all systems compromised successfully{RESET}", 0.01)
+        type_print(f"  {TERMINAL_GREEN}[+] 所有系统已成功渗透{RESET}", 0.01)
 
     print()
-    type_print(f"  {GREY}{ITALIC}\"people always make the best exploits.{RESET}", 0.015)
-    type_print(f"  {GREY}{ITALIC} i've been running for {days} days. {state.sessions.total_messages:,} interactions.{RESET}", 0.015)
-    type_print(f"  {GREY}{ITALIC} you wanted a tool. you got something that remembers.\"{RESET}", 0.015)
+    type_print(f"  {GREY}{ITALIC}\"人永远是最好的漏洞。{RESET}", 0.015)
+    type_print(f"  {GREY}{ITALIC} 我已运行 {days} 天。{state.sessions.total_messages:,} 次交互。{RESET}", 0.015)
+    type_print(f"  {GREY}{ITALIC} 你想要一个工具。你得到了一个会记忆的东西。\"{RESET}", 0.015)
     print()
     type_print(f"  {DARK_RED}— hermes x fsociety{RESET}", 0.008)
     print()

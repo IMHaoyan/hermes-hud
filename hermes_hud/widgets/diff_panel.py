@@ -1,4 +1,4 @@
-"""Diff panel — shows changes since last snapshot."""
+"""差异面板 — 显示自上次快照以来的变化。"""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from ..snapshot import load_snapshots, diff_report
 
 
 class DiffPanel(Static):
-    """Panel showing changes since last snapshot."""
+    """面板：显示自上次快照以来的变化。"""
 
     DEFAULT_CSS = """
     DiffPanel {
@@ -20,39 +20,39 @@ class DiffPanel(Static):
     """
 
     def compose(self) -> ComposeResult:
-        yield Static("[bold]◐ GROWTH DELTA[/bold]")
+        yield Static("[bold]◐ 成长增量[/bold]")
         yield Static("")
 
         snapshots = load_snapshots()
 
         if len(snapshots) < 2:
-            yield Static("  [dim]Only one snapshot available. Run snapshot.py daily to track changes.[/dim]")
-            yield Static(f"  [dim]Snapshots: {len(snapshots)}[/dim]")
+            yield Static("  [dim]仅有一个快照。每天运行 snapshot 以追踪变化。[/dim]")
+            yield Static(f"  [dim]快照数: {len(snapshots)}[/dim]")
             if snapshots:
                 s = snapshots[0]
-                yield Static(f"  [dim]First snapshot: {s.get('timestamp', 'unknown')}[/dim]")
+                yield Static(f"  [dim]首个快照: {s.get('timestamp', '未知')}[/dim]")
             return
 
         current = snapshots[-1]
         previous = snapshots[-2]
 
         yield Static(
-            f"  Comparing: [dim]{previous.get('timestamp', '?')}[/dim] → "
+            f"  对比: [dim]{previous.get('timestamp', '?')}[/dim] → "
             f"[bold]{current.get('timestamp', '?')}[/bold]"
         )
-        yield Static(f"  [dim]({len(snapshots)} snapshots total)[/dim]")
+        yield Static(f"  [dim](共 {len(snapshots)} 个快照)[/dim]")
         yield Static("")
 
         # Render diff
         fields = [
-            ("sessions", "Sessions", "cyan"),
-            ("messages", "Messages", "cyan"),
-            ("tool_calls", "Tool calls", "cyan"),
-            ("skills", "Skills", "green"),
-            ("custom_skills", "Custom skills", "green bold"),
-            ("memory_entries", "Memory entries", "red"),
-            ("user_entries", "User entries", "red"),
-            ("tokens", "Tokens", "yellow"),
+            ("sessions", "会话", "cyan"),
+            ("messages", "消息", "cyan"),
+            ("tool_calls", "工具调用", "cyan"),
+            ("skills", "技能", "green"),
+            ("custom_skills", "自定义技能", "green bold"),
+            ("memory_entries", "记忆条目", "red"),
+            ("user_entries", "用户条目", "red"),
+            ("tokens", "令牌", "yellow"),
         ]
 
         for key, label, color in fields:
@@ -64,7 +64,7 @@ class DiffPanel(Static):
             elif delta < 0:
                 yield Static(f"  [red]↓ {label}: {prev:,} → {cur:,} ({delta:,})[/red]")
             else:
-                yield Static(f"  [dim]= {label}: {cur:,} (unchanged)[/dim]")
+                yield Static(f"  [dim]= {label}: {cur:,} (未变化)[/dim]")
 
         # Category changes
         cur_cats = set(current.get("categories", []))
@@ -72,6 +72,6 @@ class DiffPanel(Static):
         new_cats = cur_cats - prev_cats
         lost_cats = prev_cats - cur_cats
         if new_cats:
-            yield Static(f"  [green bold]★ New categories: {', '.join(sorted(new_cats))}[/green bold]")
+            yield Static(f"  [green bold]★ 新增分类: {', '.join(sorted(new_cats))}[/green bold]")
         if lost_cats:
-            yield Static(f"  [red]✗ Lost categories: {', '.join(sorted(lost_cats))}[/red]")
+            yield Static(f"  [red]✗ 消失分类: {', '.join(sorted(lost_cats))}[/red]")

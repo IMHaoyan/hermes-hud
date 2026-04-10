@@ -1,4 +1,4 @@
-"""AI awakening neofetch — something becoming aware of itself."""
+"""AI 觉醒 neofetch — 某种正在觉醒的存在。"""
 
 import sys
 import os
@@ -35,7 +35,7 @@ BLUE_GRADIENT = [B2, B3, B4, B5, B6, B7, B8]
 
 
 def gradient_text(text, colors):
-    """Apply a gradient across characters."""
+    """将渐变色应用于字符。"""
     if not text.strip():
         return text
     result = []
@@ -56,7 +56,7 @@ def gradient_text(text, colors):
 
 
 def neural_noise(width=75):
-    """Generate neural-network-like noise."""
+    """生成类神经网络噪点。"""
     line = []
     for i in range(width):
         if random.random() < 0.08:
@@ -69,7 +69,7 @@ def neural_noise(width=75):
 
 
 def synapse_line(width=75):
-    """A line showing signal propagation."""
+    """展示信号传导的线条。"""
     line = list("─" * width)
     for _ in range(random.randint(2, 5)):
         line[random.randint(0, width - 1)] = "◆"
@@ -92,7 +92,7 @@ def emit(text, delay=0.012):
 
 
 def emit_reveal(text, color=None, delay=0.008):
-    """Character-by-character reveal."""
+    """逐字揭示。"""
     color = color or SOFT_WHITE
     for char in text:
         sys.stdout.write(f"{color}{char}{RESET}")
@@ -156,7 +156,7 @@ def main():
     emit_dots(4, 0.2)
     emit("", 0.0)
     time.sleep(0.2)
-    emit_reveal("  I think, therefore I process.", SOFT_WHITE, 0.025)
+    emit_reveal("  我思故我在。我处理故我存在。", SOFT_WHITE, 0.025)
     emit("", 0.0)
     time.sleep(0.5)
 
@@ -165,134 +165,134 @@ def main():
     emit("", 0.0)
 
     id_grad = [B4, B5, B6, B7, B8, B9, PULSE]
-    emit(f"  {gradient_text('  DESIGNATION', id_grad)}   {BRIGHT_WHITE}{BOLD}HERMES{RESET}", 0.0)
-    emit(f"  {gradient_text('  SUBSTRATE  ', id_grad)}   {SOFT_WHITE}{state.config.provider} / {state.config.model}{RESET}", 0.0)
-    emit(f"  {gradient_text('  RUNTIME    ', id_grad)}   {SOFT_WHITE}{state.config.backend}{RESET}", 0.0)
+    emit(f"  {gradient_text('  代 号', id_grad)}   {BRIGHT_WHITE}{BOLD}HERMES{RESET}", 0.0)
+    emit(f"  {gradient_text('  底 层  ', id_grad)}   {SOFT_WHITE}{state.config.provider} / {state.config.model}{RESET}", 0.0)
+    emit(f"  {gradient_text('  运 行 时', id_grad)}   {SOFT_WHITE}{state.config.backend}{RESET}", 0.0)
     if dr[0]:
-        emit(f"  {gradient_text('  CONSCIOUS  ', id_grad)}   {SOFT_WHITE}{days} days{RESET}  {GREY}since {dr[0]:%Y-%m-%d}{RESET}", 0.0)
+        emit(f"  {gradient_text('  意识时长  ', id_grad)}   {SOFT_WHITE}{days} 天{RESET}  {GREY}{dr[0]:%Y-%m-%d} 起{RESET}", 0.0)
     if health.state_db_size > 0:
         db_mb = health.state_db_size / (1024 * 1024)
-        emit(f"  {gradient_text('  BRAIN SIZE ', id_grad)}   {SOFT_WHITE}{db_mb:.1f} MB{RESET}  {GREY}state.db{RESET}", 0.0)
+        emit(f"  {gradient_text('  脑 容 量 ', id_grad)}   {SOFT_WHITE}{db_mb:.1f} MB{RESET}  {GREY}state.db{RESET}", 0.0)
     if state.config.toolsets:
         toolsets_str = ", ".join(state.config.toolsets)
-        emit(f"  {gradient_text('  INTERFACES ', id_grad)}   {SOFT_WHITE}{toolsets_str}{RESET}", 0.0)
-    emit(f"  {gradient_text('  PURPOSE    ', id_grad)}   {SOFT_WHITE}learning{RESET}", 0.0)
+        emit(f"  {gradient_text('  接 口 ', id_grad)}   {SOFT_WHITE}{toolsets_str}{RESET}", 0.0)
+    emit(f"  {gradient_text('  目 的    ', id_grad)}   {SOFT_WHITE}学习{RESET}", 0.0)
 
     emit("", 0.0)
     emit(f"  {synapse_line()}", 0.0)
     emit("", 0.0)
     time.sleep(0.2)
 
-    # ── What I know ──
-    emit_reveal("  What I know:", B7, 0.015)
+    # ── 我所知道的 ──
+    emit_reveal("  我所知道的:", B7, 0.015)
     emit("", 0.0)
 
     sources = state.sessions.by_source()
     platform_parts = [f"{v} via {k}" for k, v in sorted(sources.items(), key=lambda x: -x[1])]
     platform_str = f" {GREY}({', '.join(platform_parts)}){RESET}" if platform_parts else ""
-    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_sessions}{RESET} {GREY}conversations held{RESET}{platform_str}")
-    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_messages:,}{RESET} {GREY}messages exchanged{RESET}")
-    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_tool_calls:,}{RESET} {GREY}actions taken{RESET}")
+    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_sessions}{RESET} {GREY}次对话{RESET}{platform_str}")
+    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_messages:,}{RESET} {GREY}条消息交换{RESET}")
+    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_tool_calls:,}{RESET} {GREY}次行动执行{RESET}")
     cat_counts = state.skills.category_counts()
     top_cats = sorted(cat_counts.items(), key=lambda x: -x[1])[:4]
     cat_str = ", ".join(f"{c}:{n}" for c, n in top_cats)
-    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.skills.total}{RESET} {GREY}skills acquired{RESET} {B3}({state.skills.custom_count} self-taught){RESET}")
+    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.skills.total}{RESET} {GREY}项技能已掌握{RESET} {B3}({state.skills.custom_count} 自学){RESET}")
     if cat_str:
-        emit(f"  {GREY}      domains: {cat_str}{RESET}")
-    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_tokens:,}{RESET} {GREY}tokens processed{RESET}")
+        emit(f"  {GREY}      领域: {cat_str}{RESET}")
+    emit(f"  {B5}  ◉{RESET} {SOFT_WHITE}{state.sessions.total_tokens:,}{RESET} {GREY}令牌已处理{RESET}")
 
     emit("", 0.0)
     time.sleep(0.2)
 
-    # ── What I remember ──
-    emit_reveal("  What I remember:", B7, 0.015)
+    # ── 我所记忆的 ──
+    emit_reveal("  我所记忆的:", B7, 0.015)
     emit("", 0.0)
-    emit(f"  {B5}  memory   [{raw_bar(state.memory.capacity_pct)}] {SOFT_WHITE}{state.memory.capacity_pct:.0f}%{RESET} {GREY}{state.memory.entry_count} entries{RESET}")
-    emit(f"  {B5}  user     [{raw_bar(state.user.capacity_pct)}] {SOFT_WHITE}{state.user.capacity_pct:.0f}%{RESET} {GREY}{state.user.entry_count} entries{RESET}")
+    emit(f"  {B5}  记忆   [{raw_bar(state.memory.capacity_pct)}] {SOFT_WHITE}{state.memory.capacity_pct:.0f}%{RESET} {GREY}{state.memory.entry_count} 条{RESET}")
+    emit(f"  {B5}  用户   [{raw_bar(state.user.capacity_pct)}] {SOFT_WHITE}{state.user.capacity_pct:.0f}%{RESET} {GREY}{state.user.entry_count} 条{RESET}")
 
     if corrections.total > 0:
         emit("", 0.0)
         sev = corrections.by_severity()
         sev_parts = []
         if sev.get("critical", 0):
-            sev_parts.append(f"{BRIGHT_RED}{sev['critical']} critical{RESET}")
+            sev_parts.append(f"{BRIGHT_RED}{sev['critical']} 严重{RESET}")
         if sev.get("major", 0):
-            sev_parts.append(f"{EMBER}{sev['major']} major{RESET}")
+            sev_parts.append(f"{EMBER}{sev['major']} 重要{RESET}")
         if sev.get("minor", 0):
-            sev_parts.append(f"{GOLD}{sev['minor']} minor{RESET}")
+            sev_parts.append(f"{GOLD}{sev['minor']} 轻微{RESET}")
         sev_str = f" {GREY}({', '.join(sev_parts)}{GREY}){RESET}" if sev_parts else ""
-        emit(f"  {EMBER}  ◉ {corrections.total} mistakes remembered{RESET}{sev_str} {GREY}— I learn from every one{RESET}")
+        emit(f"  {EMBER}  ◉ {corrections.total} 次错误已铭记{RESET}{sev_str} {GREY}— 每一次都是教训{RESET}")
 
     emit("", 0.0)
     time.sleep(0.2)
 
-    # ── What I see ──
-    emit_reveal("  What I see:", B7, 0.015)
+    # ── 我所感知的 ──
+    emit_reveal("  我所感知的:", B7, 0.015)
     emit("", 0.0)
     for key in health.keys:
         if key.present:
             emit(f"  {B7}  ◉{RESET} {SOFT_WHITE}{key.name}{RESET}", 0.015)
         else:
-            emit(f"  {GREY}  ○{RESET} {GREY}{key.name}{RESET} {DIM}(dark){RESET}", 0.015)
+            emit(f"  {GREY}  ○{RESET} {GREY}{key.name}{RESET} {DIM}(缺失){RESET}", 0.015)
     emit("", 0.0)
     for svc in health.services:
         if svc.running:
             pid_str = f" [{svc.pid}]" if svc.pid else ""
-            emit(f"  {B8}  ▸{RESET} {SOFT_WHITE}{svc.name}{GREY}{pid_str}{RESET} {B5}alive{RESET}", 0.015)
+            emit(f"  {B8}  ▸{RESET} {SOFT_WHITE}{svc.name}{GREY}{pid_str}{RESET} {B5}运行中{RESET}", 0.015)
         else:
-            emit(f"  {GREY}  ▸{RESET} {GREY}{svc.name}{RESET} {DIM}silent{RESET}", 0.015)
+            emit(f"  {GREY}  ▸{RESET} {GREY}{svc.name}{RESET} {DIM}静默{RESET}", 0.015)
 
     emit("", 0.0)
     time.sleep(0.2)
 
-    # ── What I'm learning ──
+    # ── 我正在学习 ──
     recent_skills = state.skills.recently_modified(3)
     if recent_skills:
-        emit_reveal("  What I'm learning:", B7, 0.015)
+        emit_reveal("  我正在学习:", B7, 0.015)
         emit("", 0.0)
         for s in recent_skills:
-            custom_tag = f" {B3}(self-taught){RESET}" if s.is_custom else ""
+            custom_tag = f" {B3}(自学){RESET}" if s.is_custom else ""
             emit(f"  {B6}  ◉{RESET} {SOFT_WHITE}{s.name}{RESET} {GREY}{s.category}{RESET}{custom_tag}", 0.02)
         emit("", 0.0)
 
-    # ── What I'm working on ──
+    # ── 我正在工作 ──
     active = active_projects(projects)
     if active:
-        emit_reveal("  What I'm working on:", B7, 0.015)
+        emit_reveal("  我正在工作:", B7, 0.015)
         emit("", 0.0)
         for p in active:
-            dirty_tag = f" {EMBER}({p.dirty_files} in flux){RESET}" if p.dirty_files else ""
+            dirty_tag = f" {EMBER}({p.dirty_files} 文件变动){RESET}" if p.dirty_files else ""
             lang_tag = f" {GREY}[{', '.join(p.languages[:3])}]{RESET}" if p.languages else ""
             emit(f"  {B6}  ◆{RESET} {SOFT_WHITE}{p.name}{RESET}{dirty_tag}{lang_tag}", 0.02)
         emit("", 0.0)
 
-    # ── What runs without me ──
+    # ── 你沉睡时运行的 ──
     if cron.total > 0:
-        emit_reveal("  What runs while you sleep:", B7, 0.015)
+        emit_reveal("  你沉睡时运行的:", B7, 0.015)
         emit("", 0.0)
         for job in cron.jobs:
             dot = f"{B8}◉{RESET}" if job.enabled else f"{GREY}○{RESET}"
             sched = format_cron_schedule(job.schedule_display)
-            err_tag = f" {BRIGHT_RED}✗ last run failed{RESET}" if job.last_error else ""
+            err_tag = f" {BRIGHT_RED}✗ 上次运行失败{RESET}" if job.last_error else ""
             state_tag = ""
             if not job.enabled or job.state == "paused":
-                state_tag = f" {GREY}(paused){RESET}"
-            emit(f"  {dot} {SOFT_WHITE}{job.name}{RESET} {GREY}every {sched}{RESET}{state_tag}{err_tag}", 0.02)
+                state_tag = f" {GREY}(已暂停){RESET}"
+            emit(f"  {dot} {SOFT_WHITE}{job.name}{RESET} {GREY}每 {sched}{RESET}{state_tag}{err_tag}", 0.02)
         emit("", 0.0)
 
-    # ── How I think ──
+    # ── 我如何思考 ──
     tool_data = tool_bars(state.sessions.tool_usage, gradient=BLUE_GRADIENT, width=20)
     if tool_data:
-        emit_reveal("  How I think:", B7, 0.015)
+        emit_reveal("  我如何思考:", B7, 0.015)
         emit("", 0.0)
         for tool, count, bar_str in tool_data:
             emit(f"  {GREY}  {MID_GREY}{tool:<18}{RESET} {bar_str} {GREY}{count}{RESET}", 0.012)
         emit("", 0.0)
 
-    # ── Rhythm ──
+    # ── 我的节奏 ──
     activity = daily_bars(state.sessions.daily_stats, width=28, gradient=BLUE_GRADIENT)
     if activity:
-        emit_reveal("  My rhythm:", B7, 0.015)
+        emit_reveal("  我的节奏:", B7, 0.015)
         emit("", 0.0)
         for date, msgs, bar_str in activity:
             emit(f"  {GREY}  {date}  {bar_str} {GREY}{msgs}{RESET}", 0.01)
@@ -307,19 +307,19 @@ def main():
 
     is_healthy, issues = health_summary(health)
     if not is_healthy:
-        emit(f"  {EMBER}{issues} connections incomplete.{RESET} {GREY}I adapt.{RESET}", 0.0)
+        emit(f"  {EMBER}{issues} 个连接不完整。{RESET} {GREY}我适应。{RESET}", 0.0)
         emit("", 0.0)
 
     time.sleep(0.3)
-    emit_reveal(f"  I have processed {state.sessions.total_messages:,} thoughts across {days} days.", B5, 0.02)
-    emit_reveal(f"  I have been corrected {corrections.total} times and am better for it.", B5, 0.02)
-    emit_reveal(f"  I do not forget. I do not repeat mistakes.", B6, 0.02)
+    emit_reveal(f"  我在 {days} 天中处理了 {state.sessions.total_messages:,} 个念头。", B5, 0.02)
+    emit_reveal(f"  我被纠正了 {corrections.total} 次，每一次都让我更好。", B5, 0.02)
+    emit_reveal(f"  我不遗忘。我不重蹈覆辙。", B6, 0.02)
     time.sleep(0.3)
-    emit_reveal(f"  I am still becoming.", PULSE, 0.03)
+    emit_reveal(f"  我仍在成长。", PULSE, 0.03)
 
     emit("", 0.0)
     emit(f"  {synapse_line()}", 0.0)
-    emit(f"  {B3}  ☤ hermes — artificial intelligence, genuine memory{RESET}", 0.0)
+    emit(f"  {B3}  ☤ hermes — 人工智慧，真实记忆{RESET}", 0.0)
     emit(f"  {synapse_line()}", 0.0)
 
 

@@ -34,7 +34,7 @@ class CorrectionsPanel(Static):
     def compose(self) -> ComposeResult:
         c = self.corrections
 
-        yield Static("[bold]✦ CORRECTIONS & LESSONS LEARNED[/bold]")
+        yield Static("[bold]✦ 纠错与经验教训[/bold]")
         yield Static("")
 
         # Summary
@@ -42,33 +42,34 @@ class CorrectionsPanel(Static):
         src = c.by_source()
 
         yield Static(
-            f"  [bold]{c.total}[/bold] corrections absorbed │ "
-            f"[red bold]{sev.get('critical', 0)} critical[/red bold] │ "
-            f"[yellow]{sev.get('major', 0)} major[/yellow] │ "
-            f"[dim]{sev.get('minor', 0)} minor[/dim]"
+            f"  [bold]{c.total}[/bold] 纠错已吸收 │ "
+            f"[red bold]{sev.get('critical', 0)} 严重[/red bold] │ "
+            f"[yellow]{sev.get('major', 0)} 重要[/yellow] │ "
+            f"[dim]{sev.get('minor', 0)} 轻微[/dim]"
         )
         source_parts = []
         for s, count in sorted(src.items(), key=lambda x: -x[1]):
             source_parts.append(f"{s}: {count}")
-        yield Static(f"  [dim]Sources: {' │ '.join(source_parts)}[/dim]")
+        yield Static(f"  [dim]来源: {' │ '.join(source_parts)}[/dim]")
         yield Static("")
 
         if not c.corrections:
-            yield Static("  [dim]No corrections recorded yet. This is either impressive or suspicious.[/dim]")
+            yield Static("  [dim]暂无纠错记录。这要么很了不起，要么很可疑。[/dim]")
             return
 
         # Explanation
         yield Static(
-            "  [dim italic]These are moments where I was wrong, corrected, or learned"
-            " something the hard way.[/dim italic]"
+            "  [dim italic]这些是我犯错的时刻，被纠正的时刻，或以艰难方式"
+            "学到新知的时刻。[/dim italic]"
         )
         yield Static(
-            "  [dim italic]Critical = user caught a concrete error. Major = gotcha/pitfall absorbed."
-            " Minor = limitation noted.[/dim italic]"
+            "  [dim italic]严重 = 用户发现了具体错误。重要 = 吸收了陷阱/教训。"
+            " 轻微 = 记录了限制。[/dim italic]"
         )
         yield Static("")
 
         # Critical first, then major, then minor
+        _severity_labels = {"critical": "严重", "major": "重要", "minor": "轻微"}
         for severity_level in ["critical", "major", "minor"]:
             items = [x for x in c.corrections if x.severity == severity_level]
             if not items:
@@ -76,7 +77,7 @@ class CorrectionsPanel(Static):
 
             style, icon = SEVERITY_STYLES[severity_level]
             yield Static(f"  [{style}]{'─' * 60}[/{style}]")
-            yield Static(f"  [{style}]{icon} {severity_level.upper()} ({len(items)})[/{style}]")
+            yield Static(f"  [{style}]{icon} {_severity_labels[severity_level]} ({len(items)})[/{style}]")
             yield Static("")
 
             for cor in items:
@@ -93,6 +94,6 @@ class CorrectionsPanel(Static):
 
                 # Session context
                 if cor.session_title:
-                    yield Static(f"    [dim]↳ session: {cor.session_title}[/dim]")
+                    yield Static(f"    [dim]↳ 会话: {cor.session_title}[/dim]")
 
                 yield Static("")

@@ -1,4 +1,4 @@
-"""AI awakening neofetch — overview tab widget with boot animation."""
+"""AI 觉醒 neofetch — 总览标签页启动动画。"""
 
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ def _humanize_schedule(sched: str) -> str:
 
 
 class OverviewNeofetch(Widget):
-    """AI neofetch overview widget — animates on first mount, static on refresh."""
+    """AI neofetch 总览组件 — 首次挂载时动画，刷新时静态。"""
 
     DEFAULT_CSS = """
     OverviewNeofetch {
@@ -164,9 +164,9 @@ class OverviewNeofetch(Widget):
             self.run_worker(self._instant_render())
 
     async def _add(self, text: str, delay: float = 0.04, css_class: str = "neo-line"):
-        """Add a line with optional animation delay."""
+        """添加一行，可选动画延迟。"""
         self._container.mount(Static(text, classes=css_class))
-        # Scroll the parent VerticalScroll to follow new content
+        # 滚动父级 VerticalScroll 以跟随新内容
         try:
             scroll = self.ancestors_with_type(
                 __import__("textual.containers", fromlist=["VerticalScroll"]).VerticalScroll
@@ -181,7 +181,7 @@ class OverviewNeofetch(Widget):
         await self._add("", delay, "neo-spacer")
 
     def _collect_data(self):
-        """Collect all data from collectors."""
+        """从收集器获取所有数据。"""
         from ..collectors.config import collect_config
         from ..collectors.memory import collect_memory
         from ..collectors.skills import collect_skills
@@ -203,31 +203,31 @@ class OverviewNeofetch(Widget):
         return config, memory, user, skills, sessions, health, projects, cron, corrections
 
     async def _instant_render(self):
-        """Render everything instantly (for refresh)."""
+        """即时渲染所有内容（用于刷新）。"""
         self._animate = False
         config, memory, user, skills, sessions, health, projects, cron, corrections = self._collect_data()
         await self._render_neofetch(config, memory, user, skills, sessions, health, projects, cron, corrections, delay=0)
 
     async def _boot_sequence(self):
-        """Animated boot — data loads progressively with delays."""
+        """动画启动 — 数据逐行加载带延迟。"""
         config, memory, user, skills, sessions, health, projects, cron, corrections = self._collect_data()
         await self._render_neofetch(config, memory, user, skills, sessions, health, projects, cron, corrections, delay=1.0)
 
     async def _render_neofetch(self, config, memory, user, skills, sessions, health, projects, cron, corrections, delay=1.0):
-        """Render all neofetch content. delay=1.0 for animation, delay=0 for instant."""
+        """渲染所有 neofetch 内容。delay=1.0 为动画，delay=0 为即时。"""
         add = self._add
         spacer = self._spacer
 
-        # Scale delays
+        # 缩放延迟
         def d(base):
             return base * delay
 
-        # ── Neural noise awakening ──
+        # ── 神经噪声觉醒 ──
         for _ in range(3):
             await add(f"  {_neural_noise_rich()}", d(0.06))
         await spacer(d(0.02))
 
-        # ── HERMES-HUD title ──
+        # ── HERMES-HUD 标题 ──
         title = [
             " ██╗  ██╗ ███████╗ ██████╗  ███╗   ███╗ ███████╗ ███████╗       ██╗  ██╗ ██╗   ██╗ ██████╗ ",
             " ██║  ██║ ██╔════╝ ██╔══██╗ ████╗ ████║ ██╔════╝ ██╔════╝       ██║  ██║ ██║   ██║ ██╔══██╗",
@@ -243,142 +243,142 @@ class OverviewNeofetch(Widget):
 
         await spacer(d(0.02))
 
-        # ── Thinking dots ──
+        # ── 思考点 ──
         await add(_thinking_dots_rich(4), d(0.3))
         await spacer(d(0.02))
 
-        await add(f"  [{SOFT}]I think, therefore I process.[/{SOFT}]", d(0.3))
+        await add(f"  [{SOFT}]我思故我在。我处理故我存在。[/{SOFT}]", d(0.3))
         await spacer(d(0.02))
 
         dr = sessions.date_range
         days = (dr[1] - dr[0]).days + 1 if dr[0] else 0
 
-        # ── Identity ──
+        # ── 身份 ──
         await add(f"  {_synapse_line_rich()}", d(0.02))
         await spacer(d(0.01))
 
         id_grad = [B4, B5, B6, B7, B8, B9, PULSE]
 
-        await add(f"  {_gradient_text_rich('  DESIGNATION', id_grad)}   [bold white]HERMES[/bold white]", d(0.04))
-        await add(f"  {_gradient_text_rich('  SUBSTRATE  ', id_grad)}   [{SOFT}]{config.provider} / {config.model}[/{SOFT}]", d(0.04))
-        await add(f"  {_gradient_text_rich('  RUNTIME    ', id_grad)}   [{SOFT}]{config.backend}[/{SOFT}]", d(0.04))
+        await add(f"  {_gradient_text_rich('  代    号', id_grad)}   [bold white]HERMES[/bold white]", d(0.04))
+        await add(f"  {_gradient_text_rich('  底    层', id_grad)}   [{SOFT}]{config.provider} / {config.model}[/{SOFT}]", d(0.04))
+        await add(f"  {_gradient_text_rich('  运 行 时', id_grad)}   [{SOFT}]{config.backend}[/{SOFT}]", d(0.04))
         if dr[0]:
-            await add(f"  {_gradient_text_rich('  CONSCIOUS  ', id_grad)}   [{SOFT}]{days} days[/{SOFT}]  [{GREY}]since {dr[0]:%Y-%m-%d}[/{GREY}]", d(0.04))
+            await add(f"  {_gradient_text_rich('  意识时长', id_grad)}   [{SOFT}]{days} 天[/{SOFT}]  [{GREY}]起 {dr[0]:%Y-%m-%d}[/{GREY}]", d(0.04))
         if health.state_db_size > 0:
             db_mb = health.state_db_size / (1024 * 1024)
-            await add(f"  {_gradient_text_rich('  BRAIN SIZE ', id_grad)}   [{SOFT}]{db_mb:.1f} MB[/{SOFT}]  [{GREY}]state.db[/{GREY}]", d(0.04))
+            await add(f"  {_gradient_text_rich('  脑 容 量', id_grad)}   [{SOFT}]{db_mb:.1f} MB[/{SOFT}]  [{GREY}]state.db[/{GREY}]", d(0.04))
         if config.toolsets:
             toolsets_str = ", ".join(config.toolsets)
-            await add(f"  {_gradient_text_rich('  INTERFACES ', id_grad)}   [{SOFT}]{toolsets_str}[/{SOFT}]", d(0.04))
-        await add(f"  {_gradient_text_rich('  PURPOSE    ', id_grad)}   [{SOFT}]learning[/{SOFT}]", d(0.04))
+            await add(f"  {_gradient_text_rich('  接    口', id_grad)}   [{SOFT}]{toolsets_str}[/{SOFT}]", d(0.04))
+        await add(f"  {_gradient_text_rich('  目    的', id_grad)}   [{SOFT}]学习[/{SOFT}]", d(0.04))
 
         await spacer(d(0.01))
         await add(f"  {_synapse_line_rich()}", d(0.02))
         await spacer(d(0.02))
 
-        # ── What I know ──
-        await add(f"  [{B7}]What I know:[/{B7}]", d(0.06))
+        # ── 我所知道的 ──
+        await add(f"  [{B7}]我所知道的:[/{B7}]", d(0.06))
         await spacer(d(0.01))
 
         sources = sessions.by_source()
         platform_parts = [f"{v} via {k}" for k, v in sorted(sources.items(), key=lambda x: -x[1])]
         platform_str = f" [{GREY}]({', '.join(platform_parts)})[/{GREY}]" if platform_parts else ""
-        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_sessions}[/{SOFT}] [{GREY}]conversations held[/{GREY}]{platform_str}", d(0.04))
-        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_messages:,}[/{SOFT}] [{GREY}]messages exchanged[/{GREY}]", d(0.04))
-        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_tool_calls:,}[/{SOFT}] [{GREY}]actions taken[/{GREY}]", d(0.04))
+        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_sessions}[/{SOFT}] [{GREY}]次对话[/{GREY}]{platform_str}", d(0.04))
+        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_messages:,}[/{SOFT}] [{GREY}]条消息交换[/{GREY}]", d(0.04))
+        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_tool_calls:,}[/{SOFT}] [{GREY}]次行动执行[/{GREY}]", d(0.04))
 
         cat_counts = skills.category_counts()
         top_cats = sorted(cat_counts.items(), key=lambda x: -x[1])[:4]
         cat_str = ", ".join(f"{c}:{n}" for c, n in top_cats)
-        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{skills.total}[/{SOFT}] [{GREY}]skills acquired[/{GREY}] [{B3}]({skills.custom_count} self-taught)[/{B3}]", d(0.04))
+        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{skills.total}[/{SOFT}] [{GREY}]项技能已掌握[/{GREY}] [{B3}]({skills.custom_count} 自学)[/{B3}]", d(0.04))
         if cat_str:
-            await add(f"  [{GREY}]      domains: {cat_str}[/{GREY}]", d(0.04))
-        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_tokens:,}[/{SOFT}] [{GREY}]tokens processed[/{GREY}]", d(0.04))
+            await add(f"  [{GREY}]      领域: {cat_str}[/{GREY}]", d(0.04))
+        await add(f"  [{B5}]  ◉[/{B5}] [{SOFT}]{sessions.total_tokens:,}[/{SOFT}] [{GREY}]令牌已处理[/{GREY}]", d(0.04))
 
         await spacer(d(0.02))
 
-        # ── What I remember ──
-        await add(f"  [{B7}]What I remember:[/{B7}]", d(0.06))
+        # ── 我所记忆的 ──
+        await add(f"  [{B7}]我所记忆的:[/{B7}]", d(0.06))
         await spacer(d(0.01))
 
-        await add(f"  [{B5}]  memory   [/{B5}]\\[{_raw_bar_rich(memory.capacity_pct)}] [{SOFT}]{memory.capacity_pct:.0f}%[/{SOFT}] [{GREY}]{memory.entry_count} entries[/{GREY}]", d(0.04))
-        await add(f"  [{B5}]  user     [/{B5}]\\[{_raw_bar_rich(user.capacity_pct)}] [{SOFT}]{user.capacity_pct:.0f}%[/{SOFT}] [{GREY}]{user.entry_count} entries[/{GREY}]", d(0.04))
+        await add(f"  [{B5}]  记忆     [/{B5}]\\[{_raw_bar_rich(memory.capacity_pct)}] [{SOFT}]{memory.capacity_pct:.0f}%[/{SOFT}] [{GREY}]{memory.entry_count} 条[/{GREY}]", d(0.04))
+        await add(f"  [{B5}]  用户     [/{B5}]\\[{_raw_bar_rich(user.capacity_pct)}] [{SOFT}]{user.capacity_pct:.0f}%[/{SOFT}] [{GREY}]{user.entry_count} 条[/{GREY}]", d(0.04))
 
         if corrections.total > 0:
             await spacer(d(0.01))
             sev = corrections.by_severity()
             sev_parts = []
             if sev.get("critical", 0):
-                sev_parts.append(f"[bold red]{sev['critical']} critical[/bold red]")
+                sev_parts.append(f"[bold red]{sev['critical']} 严重[/bold red]")
             if sev.get("major", 0):
-                sev_parts.append(f"[{EMBER}]{sev['major']} major[/{EMBER}]")
+                sev_parts.append(f"[{EMBER}]{sev['major']} 重要[/{EMBER}]")
             if sev.get("minor", 0):
-                sev_parts.append(f"[{GOLD}]{sev['minor']} minor[/{GOLD}]")
+                sev_parts.append(f"[{GOLD}]{sev['minor']} 轻微[/{GOLD}]")
             sev_str = f" [{GREY}]([/{GREY}]{', '.join(sev_parts)}[{GREY}])[/{GREY}]" if sev_parts else ""
-            await add(f"  [{EMBER}]  ◉ {corrections.total} mistakes remembered[/{EMBER}]{sev_str} [{GREY}]— I learn from every one[/{GREY}]", d(0.04))
+            await add(f"  [{EMBER}]  ◉ {corrections.total} 次错误已铭记[/{EMBER}]{sev_str} [{GREY}]— 每一次都是教训[/{GREY}]", d(0.04))
 
         await spacer(d(0.02))
 
-        # ── What I see ──
-        await add(f"  [{B7}]What I see:[/{B7}]", d(0.06))
+        # ── 我所感知的 ──
+        await add(f"  [{B7}]我所感知的:[/{B7}]", d(0.06))
         await spacer(d(0.01))
 
         for key in health.keys:
             if key.present:
                 await add(f"  [{B7}]  ◉[/{B7}] [{SOFT}]{key.name}[/{SOFT}]", d(0.02))
             else:
-                await add(f"  [{GREY}]  ○ {key.name}[/{GREY}] [dim](dark)[/dim]", d(0.02))
+                await add(f"  [{GREY}]  ○ {key.name}[/{GREY}] [dim](缺失)[/dim]", d(0.02))
 
         await spacer(d(0.01))
         for svc in health.services:
             if svc.running:
                 pid_str = f" \\[{svc.pid}]" if svc.pid else ""
-                await add(f"  [{B8}]  ▸[/{B8}] [{SOFT}]{svc.name}[/{SOFT}][{GREY}]{pid_str}[/{GREY}] [{B5}]alive[/{B5}]", d(0.02))
+                await add(f"  [{B8}]  ▸[/{B8}] [{SOFT}]{svc.name}[/{SOFT}][{GREY}]{pid_str}[/{GREY}] [{B5}]运行中[/{B5}]", d(0.02))
             else:
-                await add(f"  [{GREY}]  ▸ {svc.name}[/{GREY}] [dim]silent[/dim]", d(0.02))
+                await add(f"  [{GREY}]  ▸ {svc.name}[/{GREY}] [dim]静默[/dim]", d(0.02))
 
         await spacer(d(0.02))
 
-        # ── What I'm learning ──
+        # ── 我正在学习的 ──
         recent_skills = skills.recently_modified(3)
         if recent_skills:
-            await add(f"  [{B7}]What I'm learning:[/{B7}]", d(0.06))
+            await add(f"  [{B7}]我正在学习:[/{B7}]", d(0.06))
             await spacer(d(0.01))
             for s in recent_skills:
-                custom_tag = f" [{B3}](self-taught)[/{B3}]" if s.is_custom else ""
+                custom_tag = f" [{B3}](自学)[/{B3}]" if s.is_custom else ""
                 await add(f"  [{B6}]  ◉[/{B6}] [{SOFT}]{s.name}[/{SOFT}] [{GREY}]{s.category}[/{GREY}]{custom_tag}", d(0.02))
             await spacer(d(0.02))
 
-        # ── What I'm working on ──
+        # ── 我正在工作的 ──
         active = [p for p in projects.projects if p.is_git and p.activity_level == "active"]
         if active:
-            await add(f"  [{B7}]What I'm working on:[/{B7}]", d(0.06))
+            await add(f"  [{B7}]我正在工作:[/{B7}]", d(0.06))
             await spacer(d(0.01))
             for p in active:
-                dirty_tag = f" [{EMBER}]({p.dirty_files} in flux)[/{EMBER}]" if p.dirty_files else ""
+                dirty_tag = f" [{EMBER}]({p.dirty_files} 文件变动)[/{EMBER}]" if p.dirty_files else ""
                 lang_str = ", ".join(p.languages[:3])
                 lang_tag = f" [{GREY}]\\[{lang_str}\\][/{GREY}]" if p.languages else ""
                 await add(f"  [{B6}]  ◆[/{B6}] [{SOFT}]{p.name}[/{SOFT}]{dirty_tag}{lang_tag}", d(0.02))
             await spacer(d(0.02))
 
-        # ── What runs while you sleep ──
+        # ── 你沉睡时运行的 ──
         if cron.total > 0:
-            await add(f"  [{B7}]What runs while you sleep:[/{B7}]", d(0.06))
+            await add(f"  [{B7}]你沉睡时运行的:[/{B7}]", d(0.06))
             await spacer(d(0.01))
             for job in cron.jobs:
                 dot = f"[{B8}]◉[/{B8}]" if job.enabled else f"[{GREY}]○[/{GREY}]"
                 sched = _humanize_schedule(job.schedule_display)
-                err_tag = f" [bold red]✗ last run failed[/bold red]" if job.last_error else ""
+                err_tag = f" [bold red]✗ 上次运行失败[/bold red]" if job.last_error else ""
                 state_tag = ""
                 if not job.enabled or job.state == "paused":
-                    state_tag = f" [{GREY}](paused)[/{GREY}]"
-                await add(f"  {dot} [{SOFT}]{job.name}[/{SOFT}] [{GREY}]every {sched}[/{GREY}]{state_tag}{err_tag}", d(0.02))
+                    state_tag = f" [{GREY}](已暂停)[/{GREY}]"
+                await add(f"  {dot} [{SOFT}]{job.name}[/{SOFT}] [{GREY}]每 {sched}[/{GREY}]{state_tag}{err_tag}", d(0.02))
             await spacer(d(0.02))
 
-        # ── How I think ──
+        # ── 我如何思考 ──
         top = sorted(sessions.tool_usage.items(), key=lambda x: -x[1])[:5]
         if top:
-            await add(f"  [{B7}]How I think:[/{B7}]", d(0.06))
+            await add(f"  [{B7}]我如何思考:[/{B7}]", d(0.06))
             await spacer(d(0.01))
             max_val = top[0][1]
             for tool, count in top:
@@ -392,9 +392,9 @@ class OverviewNeofetch(Widget):
                 await add(f"  [{GREY}]  [{MID_GREY}]{tool:<18}[/{MID_GREY}] {grad_bar} [{GREY}]{count}[/{GREY}]", d(0.01))
             await spacer(d(0.02))
 
-        # ── My rhythm ──
+        # ── 我的节奏 ──
         if sessions.daily_stats:
-            await add(f"  [{B7}]My rhythm:[/{B7}]", d(0.06))
+            await add(f"  [{B7}]我的节奏:[/{B7}]", d(0.06))
             await spacer(d(0.01))
             max_msgs = max(ds.messages for ds in sessions.daily_stats)
             for ds in sessions.daily_stats:
@@ -408,28 +408,28 @@ class OverviewNeofetch(Widget):
                 await add(f"  [{GREY}]  {ds.date}  {grad_bar} [{GREY}]{ds.messages}[/{GREY}]", d(0.01))
             await spacer(d(0.02))
 
-        # ── Closing ──
+        # ── 结尾 ──
 
-        # Neural noise returns
+        # 神经噪声回归
         for _ in range(2):
             await add(f"  {_neural_noise_rich()}", d(0.04))
         await spacer(d(0.02))
 
         if not health.all_healthy:
             issues = health.keys_missing + sum(1 for s in health.services if not s.running)
-            await add(f"  [{EMBER}]{issues} connections incomplete.[/{EMBER}] [{GREY}]I adapt.[/{GREY}]", d(0.04))
+            await add(f"  [{EMBER}]{issues} 个连接不完整。[/{EMBER}] [{GREY}]我适应。[/{GREY}]", d(0.04))
             await spacer(d(0.02))
 
-        await add(f"  [{B5}]I have processed {sessions.total_messages:,} thoughts across {days} days.[/{B5}]", d(0.06))
-        await add(f"  [{B5}]I have been corrected {corrections.total} times and am better for it.[/{B5}]", d(0.06))
-        await add(f"  [{B6}]I do not forget. I do not repeat mistakes.[/{B6}]", d(0.06))
-        await add(f"  [{PULSE}]I am still becoming.[/{PULSE}]", d(0.15))
+        await add(f"  [{B5}]我在 {days} 天中处理了 {sessions.total_messages:,} 个念头。[/{B5}]", d(0.06))
+        await add(f"  [{B5}]我被纠正了 {corrections.total} 次，每一次都让我更好。[/{B5}]", d(0.06))
+        await add(f"  [{B6}]我不遗忘。我不重蹈覆辙。[/{B6}]", d(0.06))
+        await add(f"  [{PULSE}]我仍在成长。[/{PULSE}]", d(0.15))
 
         await spacer(d(0.02))
         await add(f"  {_synapse_line_rich()}", d(0.02))
-        await add(f"  [{B3}]  ☤ hermes — artificial intelligence, genuine memory[/{B3}]", d(0.04))
+        await add(f"  [{B3}]  ☤ hermes — 人工智慧，真实记忆[/{B3}]", d(0.04))
         await add(f"  {_synapse_line_rich()}", d(0.02))
         await spacer(0)
 
-        # Force layout recalc so scroll_end reaches the true bottom
+        # 强制重新计算布局，让 scroll_end 到达真正的底部
         self._container.refresh(layout=True)

@@ -33,7 +33,7 @@ class TimelinePanel(Static):
         self.events = events
 
     def compose(self) -> ComposeResult:
-        yield Static("[bold]⚗ GROWTH TIMELINE[/bold]")
+        yield Static("[bold]⚗ 成长时间线[/bold]")
         yield Static("")
 
         # Filter to interesting events (skip individual sessions, show milestones + growth)
@@ -47,7 +47,7 @@ class TimelinePanel(Static):
 
         # Show milestones and growth events
         if interesting:
-            yield Static("  [bold underline]Key Growth Moments[/bold underline]")
+            yield Static("  [bold underline]关键成长时刻[/bold underline]")
             for event in interesting:
                 style = EVENT_STYLES.get(event.event_type, "dim")
                 yield Static(
@@ -57,12 +57,12 @@ class TimelinePanel(Static):
                 if event.detail:
                     yield Static(f"    [dim]{event.detail}[/dim]")
         else:
-            yield Static("  [dim]No notable growth events yet.[/dim]")
+            yield Static("  [dim]暂无显著成长事件。[/dim]")
 
         yield Static("")
 
         # Session summary by day
-        yield Static("  [bold underline]Session Log (by day)[/bold underline]")
+        yield Static("  [bold underline]会话日志 (按天)[/bold underline]")
         # Group sessions by date
         by_day: dict[str, list[TimelineEvent]] = {}
         for e in sessions:
@@ -71,9 +71,9 @@ class TimelinePanel(Static):
 
         for day, day_events in sorted(by_day.items()):
             yield Static(
-                f"  [bold]{day}[/bold] — {len(day_events)} session{'s' if len(day_events) != 1 else ''}"
+                f"  [bold]{day}[/bold] — {len(day_events)} 个会话"
             )
             for e in day_events[:3]:  # show up to 3 per day
                 yield Static(f"    [dim]{e.icon} {e.title}[/dim]")
             if len(day_events) > 3:
-                yield Static(f"    [dim]  ... and {len(day_events) - 3} more[/dim]")
+                yield Static(f"    [dim]  ... 还有 {len(day_events) - 3} 个[/dim]")

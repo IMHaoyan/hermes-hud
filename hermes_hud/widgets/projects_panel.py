@@ -32,17 +32,17 @@ class ProjectsPanel(Static):
         self.projects = projects
 
     def compose(self) -> ComposeResult:
-        yield Static("[bold]◆ PROJECTS[/bold]")
+        yield Static("[bold]◆ 项目[/bold]")
         yield Static("")
 
         ps = self.projects
 
         # Summary
         yield Static(
-            f"  [bold]{ps.total}[/bold] projects │ "
-            f"[bold]{ps.git_repos}[/bold] git repos │ "
-            f"[green bold]{ps.active_count} active[/green bold] │ "
-            f"[yellow]{ps.dirty_count} dirty[/yellow]"
+            f"  [bold]{ps.total}[/bold] 项目 │ "
+            f"[bold]{ps.git_repos}[/bold] git 仓库 │ "
+            f"[green bold]{ps.active_count} 活跃[/green bold] │ "
+            f"[yellow]{ps.dirty_count} 有改动[/yellow]"
         )
         yield Static(f"  [dim]{ps.projects_dir}[/dim]")
         yield Static("")
@@ -57,34 +57,34 @@ class ProjectsPanel(Static):
         no_git = [p for p in sorted_projects if not p.is_git]
 
         if active:
-            yield Static("  [green bold]▶ ACTIVE[/green bold]")
+            yield Static("  [green bold]▶ 活跃[/green bold]")
             for p in active:
                 yield from self._render_project(p, "green")
             yield Static("")
 
         if recent:
-            yield Static("  [yellow]◆ RECENT[/yellow]")
+            yield Static("  [yellow]◆ 近期[/yellow]")
             for p in recent:
                 yield from self._render_project(p, "yellow")
             yield Static("")
 
         if stale:
-            yield Static("  [dim]◇ STALE[/dim]")
+            yield Static("  [dim]◇ 停滞[/dim]")
             for p in stale:
                 yield from self._render_project_compact(p)
             yield Static("")
 
         if no_git:
-            yield Static("  [dim]─ NO GIT[/dim]")
+            yield Static("  [dim]─ 无 GIT[/dim]")
             for p in no_git:
                 langs = f" [{', '.join(p.languages)}]" if p.languages else ""
-                mod = f" (modified {p.last_modified:%b %d})" if p.last_modified else ""
+                mod = f" (修改于 {p.last_modified:%b %d})" if p.last_modified else ""
                 yield Static(f"    [dim]{p.name}{langs}{mod}[/dim]")
 
     def _render_project(self, p: ProjectInfo, color: str) -> list:
         """Render a project with full detail."""
         # Name + branch + status
-        dirty_tag = f" [red]({p.dirty_files} dirty)[/red]" if p.dirty_files > 0 else " [green](clean)[/green]"
+        dirty_tag = f" [red]({p.dirty_files} 有改动)[/red]" if p.dirty_files > 0 else " [green](干净)[/green]"
         langs = f" [dim]{', '.join(p.languages)}[/dim]" if p.languages else ""
 
         yield Static(
@@ -104,7 +104,7 @@ class ProjectsPanel(Static):
         # Stats
         markers = []
         if p.total_commits:
-            markers.append(f"{p.total_commits} commits")
+            markers.append(f"{p.total_commits} 提交")
         if p.has_readme:
             markers.append("README")
         if p.has_package_json:
@@ -116,7 +116,7 @@ class ProjectsPanel(Static):
 
     def _render_project_compact(self, p: ProjectInfo) -> list:
         """Render a stale project in compact form."""
-        dirty_tag = f" [red]({p.dirty_files} dirty)[/red]" if p.dirty_files > 0 else ""
+        dirty_tag = f" [red]({p.dirty_files} 有改动)[/red]" if p.dirty_files > 0 else ""
         ago = f" — {p.last_commit_ago}" if p.last_commit_ago else ""
 
         yield Static(

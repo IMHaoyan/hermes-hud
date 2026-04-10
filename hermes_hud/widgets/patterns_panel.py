@@ -1,4 +1,4 @@
-"""Prompt Patterns panel — task clustering, repeated requests, peak hours, tool workflows."""
+"""提示模式面板 — 任务聚类、重复请求、高峰时段、工具工作流。"""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ _SPARKLINE_BLOCKS = " ▁▂▃▄▅▆▇█"
 
 
 class PatternsPanel(Static):
-    """Panel showing prompt pattern analytics."""
+    """面板：提示模式分析。"""
 
     DEFAULT_CSS = """
     PatternsPanel {
@@ -28,14 +28,14 @@ class PatternsPanel(Static):
     def compose(self) -> ComposeResult:
         p = self.patterns
 
-        yield Static("[bold]◈ PROMPT PATTERNS[/bold]")
+        yield Static("[bold]◈ 提示模式[/bold]")
         yield Static(
-            f"  Analyzed: [bold]{p.total_user_messages:,}[/bold] user messages "
-            f"across [bold]{p.total_sessions}[/bold] sessions"
+            f"  已分析: [bold]{p.total_user_messages:,}[/bold] 条用户消息 "
+            f"跨越 [bold]{p.total_sessions}[/bold] 个会话"
         )
         yield Static("")
 
-        yield Static("  [bold underline]What You Use The Agent For[/bold underline]")
+        yield Static("  [bold underline]你让代理做什么[/bold underline]")
         if p.clusters:
             max_count = p.clusters[0].count
             for c in p.clusters:
@@ -44,14 +44,14 @@ class PatternsPanel(Static):
                 pct = int(c.count / max(p.total_sessions, 1) * 100)
                 yield Static(
                     f"  [bold]{c.label:<12}[/bold] [cyan]{bar}[/cyan] "
-                    f"{c.count} sessions ({pct}%)  "
-                    f"[dim]avg {c.avg_messages:.0f} msgs, {c.avg_tool_calls:.0f} tools[/dim]"
+                    f"{c.count} 会话 ({pct}%)  "
+                    f"[dim]平均 {c.avg_messages:.0f} 消息, {c.avg_tool_calls:.0f} 工具[/dim]"
                 )
         else:
-            yield Static("  [dim]No session data[/dim]")
+            yield Static("  [dim]暂无会话数据[/dim]")
         yield Static("")
 
-        yield Static("  [bold underline]When You Work[/bold underline]")
+        yield Static("  [bold underline]你的工作时段[/bold underline]")
         if p.hourly_activity:
             max_sessions = max(h.sessions for h in p.hourly_activity) or 1
             parts = []
@@ -69,31 +69,31 @@ class PatternsPanel(Static):
             if p.peak_hour is not None:
                 peak = p.hourly_activity[p.peak_hour]
                 yield Static(
-                    f"  Peak: [bold green]{p.peak_hour:02d}:00[/bold green] "
-                    f"[dim]({peak.sessions} sessions)[/dim]"
+                    f"  高峰: [bold green]{p.peak_hour:02d}:00[/bold green] "
+                    f"[dim]({peak.sessions} 会话)[/dim]"
                 )
         yield Static("")
 
-        yield Static("  [bold underline]Repeated Requests[/bold underline]")
+        yield Static("  [bold underline]重复请求[/bold underline]")
         if p.repeated_prompts:
             for r in p.repeated_prompts:
                 text = escape(r.pattern[:70])
                 if r.could_be_skill:
                     yield Static(
                         f"  [bold yellow]⚡[/bold yellow] [italic]\"{text}\"[/italic] "
-                        f"— [bold]{r.count}[/bold] times  "
-                        f"[yellow dim](make this a skill?)[/yellow dim]"
+                        f"— [bold]{r.count}[/bold] 次  "
+                        f"[yellow dim](可以做成技能?)[/yellow dim]"
                     )
                 else:
                     yield Static(
                         f"     [dim]\"{text}\"[/dim] "
-                        f"— {r.count} times"
+                        f"— {r.count} 次"
                     )
         else:
-            yield Static("  [dim]No repeated requests detected[/dim]")
+            yield Static("  [dim]未检测到重复请求[/dim]")
         yield Static("")
 
-        yield Static("  [bold underline]Common Tool Chains[/bold underline]")
+        yield Static("  [bold underline]常用工具链[/bold underline]")
         if p.tool_workflows:
             max_wf = p.tool_workflows[0].count if p.tool_workflows else 1
             for wf in p.tool_workflows:
@@ -104,4 +104,4 @@ class PatternsPanel(Static):
                 bar = "▓" * bar_len
                 yield Static(f"  {seq}   [magenta]{bar}[/magenta] {wf.count}")
         else:
-            yield Static("  [dim]No tool sequences found[/dim]")
+            yield Static("  [dim]未发现工具序列[/dim]")

@@ -119,15 +119,15 @@ DEFAULT_THEME = "hermes-ai"
 
 TAB_DEFS = [
     # (id, label, key)
-    ("overview",    "☤ Overview",    "1"),
-    ("dashboard",   "◎ Dashboard",   "2"),
-    ("cron",        "⏱ Cron Jobs",   "3"),
-    ("projects",    "◆ Projects",    "4"),
-    ("health",      "⚿ Health",      "5"),
-    ("corrections", "✦ Corrections", "6"),
-    ("agents",      "⚡ Agents",     "7"),
-    ("profiles",    "▣ Profiles",    "8"),
-    ("patterns",    "◈ Patterns",    "9"),
+    ("overview",    "☤ 总览",       "1"),
+    ("dashboard",   "◎ 仪表盘",     "2"),
+    ("cron",        "⏱ 定时任务",   "3"),
+    ("projects",    "◆ 项目",       "4"),
+    ("health",      "⚿ 健康",       "5"),
+    ("corrections", "✦ 纠错",       "6"),
+    ("agents",      "⚡ 代理",       "7"),
+    ("profiles",    "▣ 档案",       "8"),
+    ("patterns",    "◈ 模式",       "9"),
 ]
 
 
@@ -135,7 +135,7 @@ class HermesHUD(App):
     """Hermes Self-Improvement HUD."""
 
     TITLE = "☤ Hermes HUD"
-    SUB_TITLE = "Consciousness Monitor"
+    SUB_TITLE = "意识监控"
 
     CSS = """
     Screen {
@@ -226,13 +226,13 @@ class HermesHUD(App):
     """
 
     BINDINGS = [
-        Binding("q", "quit", "Quit", priority=True),
-        Binding("r", "refresh", "Refresh", priority=True),
+        Binding("q", "quit", "退出", priority=True),
+        Binding("r", "refresh", "刷新", priority=True),
         *[Binding(td[2], f"switch_tab('{td[0]}')", td[1], show=False) for td in TAB_DEFS],
-        Binding("j", "scroll_down", "Scroll Down", show=False),
-        Binding("k", "scroll_up", "Scroll Up", show=False),
-        Binding("g", "scroll_home", "Top", show=False),
-        Binding("G", "scroll_end", "Bottom", show=False),
+        Binding("j", "scroll_down", "下滚", show=False),
+        Binding("k", "scroll_up", "上滚", show=False),
+        Binding("g", "scroll_home", "顶部", show=False),
+        Binding("G", "scroll_end", "底部", show=False),
     ]
 
     def __init__(self):
@@ -267,9 +267,9 @@ class HermesHUD(App):
     def _status_line(self) -> Static:
         """Create the common status line widget."""
         return Static(
-            f"  [dim]Last refreshed: {self.state.collected_at:%H:%M:%S} │ "
-            f"[bold]r[/bold] refresh │ [bold]q[/bold] quit │ "
-            f"[bold]1-8[/bold] switch tabs │ [bold]j/k[/bold] scroll[/dim]",
+            f"  [dim]上次刷新: {self.state.collected_at:%H:%M:%S} │ "
+            f"[bold]r[/bold] 刷新 │ [bold]q[/bold] 退出 │ "
+            f"[bold]1-8[/bold] 切换标签 │ [bold]j/k[/bold] 滚动[/dim]",
             classes="status-line",
         )
 
@@ -320,13 +320,13 @@ class HermesHUD(App):
 
     def action_refresh(self) -> None:
         """Reload all data including overview."""
-        self.notify("Refreshing data...")
+        self.notify("正在刷新数据...")
         overview_scroll = self.query_one("#overview-scroll", VerticalScroll)
         overview_scroll.remove_children()
         overview_scroll.mount(OverviewNeofetch(animate=False))
         self._booted = True
         self._load_data()
-        self.notify("Data refreshed!", severity="information")
+        self.notify("数据已刷新!", severity="information")
 
     def action_switch_tab(self, tab_id: str) -> None:
         """Switch to a tab by its ID."""
@@ -356,14 +356,14 @@ def _check_hermes_data():
     from .collectors.utils import default_hermes_dir
     hermes_dir = default_hermes_dir()
     if not os.path.isdir(hermes_dir):
-        print(f"No Hermes data found at {hermes_dir}")
+        print(f"未找到 Hermes 数据目录: {hermes_dir}")
         print()
-        print("Hermes HUD reads from your agent's data directory to build the dashboard.")
-        print("Without it, panels will be empty.")
+        print("Hermes HUD 需要读取代理的数据目录来构建仪表盘。")
+        print("没有数据目录，面板将为空。")
         print()
-        print("Options:")
-        print(f"  1. Install and run Hermes first — data will appear at {hermes_dir}")
-        print("  2. Set HERMES_HOME to point to an existing agent data directory:")
+        print("选项:")
+        print(f"  1. 先安装并运行 Hermes — 数据将出现在 {hermes_dir}")
+        print("  2. 设置 HERMES_HOME 指向已有的代理数据目录:")
         print("     export HERMES_HOME=/path/to/your/.hermes")
         print()
         # Don't exit — let the TUI run anyway (panels will just be empty)
@@ -374,24 +374,24 @@ def main():
     import sys
 
     if "--help" in sys.argv or "-h" in sys.argv:
-        print("Usage: hermes-hud [OPTIONS]")
+        print("用法: hermes-hud [选项]")
         print()
-        print("  Interactive TUI dashboard for Hermes AI agent introspection.")
+        print("  Hermes AI 代理内省交互式 TUI 仪表盘。")
         print()
-        print("Options:")
-        print("  --text        Text summary to stdout (no TUI)")
-        print("  --snapshot    Save a snapshot for diff tracking")
-        print("  --neofetch    AI awakening neofetch (default theme)")
-        print("  --ai          Alias for --neofetch")
-        print("  --br          Blade Runner neofetch")
-        print("  --fsociety    Mr. Robot / fsociety neofetch")
-        print("  --anime       Mewtwo ASCII art neofetch")
-        print("  -h, --help    Show this message")
+        print("选项:")
+        print("  --text        输出文本摘要到终端 (无TUI)")
+        print("  --snapshot    保存快照用于差异追踪")
+        print("  --neofetch    AI 觉醒 neofetch (默认主题)")
+        print("  --ai          --neofetch 的别名")
+        print("  --br          银翼杀手 neofetch")
+        print("  --fsociety    匿名者/neofetch")
+        print("  --anime       超梦梦 ASCII 艺术 neofetch")
+        print("  -h, --help    显示此帮助信息")
         print()
-        print("Environment:")
-        print("  HERMES_HOME              Agent data directory (default: ~/.hermes)")
-        print("  HERMES_HUD_PROJECTS_DIR  Projects scan directory (default: ~/projects)")
-        print("  HERMES_HUD_NOBOOT        Skip boot animation in TUI")
+        print("环境变量:")
+        print("  HERMES_HOME              代理数据目录 (默认: ~/.hermes)")
+        print("  HERMES_HUD_PROJECTS_DIR  项目扫描目录 (默认: ~/projects)")
+        print("  HERMES_HUD_NOBOOT        跳过 TUI 启动动画")
         return
 
     if "--text" in sys.argv:

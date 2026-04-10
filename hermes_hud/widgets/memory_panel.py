@@ -36,7 +36,7 @@ class MemoryPanel(Static):
         self.user = user
 
     def compose(self) -> ComposeResult:
-        yield Static("[bold]◎ MEMORY & LEARNING[/bold]")
+        yield Static("[bold]◎ 记忆与学习[/bold]")
         yield Static("")
 
         # Summary
@@ -44,21 +44,21 @@ class MemoryPanel(Static):
         usr_cats = self.user.count_by_category()
         corrections = mem_cats.get("correction", 0) + usr_cats.get("correction", 0)
         yield Static(
-            f"  {self.memory.entry_count + self.user.entry_count} total entries │ "
-            f"[red bold]{corrections} corrections absorbed[/red bold]"
+            f"  {self.memory.entry_count + self.user.entry_count} 总条目 │ "
+            f"[red bold]{corrections} 纠错已吸收[/red bold]"
         )
         yield Static("")
 
         # Memory entries
-        yield Static("  [bold underline]Agent Memory[/bold underline] "
-                     f"[dim]({self.memory.capacity_pct:.0f}% capacity)[/dim]")
+        yield Static("  [bold underline]代理记忆[/bold underline] "
+                     f"[dim]({self.memory.capacity_pct:.0f}% 容量)[/dim]")
         yield from self._render_entries(self.memory.entries)
 
         yield Static("")
 
         # User profile entries
-        yield Static("  [bold underline]User Profile[/bold underline] "
-                     f"[dim]({self.user.capacity_pct:.0f}% capacity)[/dim]")
+        yield Static("  [bold underline]用户档案[/bold underline] "
+                     f"[dim]({self.user.capacity_pct:.0f}% 容量)[/dim]")
         yield from self._render_entries(self.user.entries)
 
         yield Static("")

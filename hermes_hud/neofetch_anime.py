@@ -1,4 +1,4 @@
-"""Anime hacker girl neofetch for Hermes HUD."""
+"""超梦主题 neofetch — Hermes HUD。"""
 
 import os
 import time
@@ -72,25 +72,25 @@ def main():
         f"",
         f"  {PURPLE}♦{RESET} {BRIGHT_WHITE}{BOLD}HERMES{RESET} {GREY}x {PURPLE}MEWTWO{RESET}",
         f"  {GREY}────────────────────────{RESET}",
-        f"  {LILAC}model{RESET}     {WARM_WHITE}{state.config.provider}/{state.config.model}{RESET}",
-        f"  {LILAC}backend{RESET}   {WARM_WHITE}{state.config.backend}{RESET}",
-        f"  {LILAC}uptime{RESET}    {WARM_WHITE}{days}d{RESET} {GREY}since {dr[0]:%Y-%m-%d}{RESET}" if dr[0] else "",
+        f"  {LILAC}模型{RESET}     {WARM_WHITE}{state.config.provider}/{state.config.model}{RESET}",
+        f"  {LILAC}后端{RESET}   {WARM_WHITE}{state.config.backend}{RESET}",
+        f"  {LILAC}运行{RESET}    {WARM_WHITE}{days}天{RESET} {GREY}起 {dr[0]:%Y-%m-%d}{RESET}" if dr[0] else "",
         f"  {GREY}────────────────────────{RESET}",
-        f"  {LILAC}sessions{RESET}  {NEON_CYAN}{state.sessions.total_sessions}{RESET}",
-        f"  {LILAC}messages{RESET}  {NEON_CYAN}{state.sessions.total_messages:,}{RESET}",
-        f"  {LILAC}tools{RESET}     {NEON_CYAN}{state.sessions.total_tool_calls:,}{RESET}",
-        f"  {LILAC}skills{RESET}    {NEON_CYAN}{state.skills.total}{RESET} {GREY}({state.skills.custom_count} learned){RESET}",
-        f"  {LILAC}tokens{RESET}    {NEON_CYAN}{state.sessions.total_tokens:,}{RESET}",
+        f"  {LILAC}会话{RESET}  {NEON_CYAN}{state.sessions.total_sessions}{RESET}",
+        f"  {LILAC}消息{RESET}  {NEON_CYAN}{state.sessions.total_messages:,}{RESET}",
+        f"  {LILAC}工具{RESET}     {NEON_CYAN}{state.sessions.total_tool_calls:,}{RESET}",
+        f"  {LILAC}技能{RESET}    {NEON_CYAN}{state.skills.total}{RESET} {GREY}({state.skills.custom_count} 自学){RESET}",
+        f"  {LILAC}令牌{RESET}    {NEON_CYAN}{state.sessions.total_tokens:,}{RESET}",
         f"  {GREY}────────────────────────{RESET}",
-        f"  {LILAC}memory{RESET}    [{kaomoji_bar(state.memory.capacity_pct)}] {SOFT_PINK}{state.memory.capacity_pct:.0f}%{RESET}",
-        f"  {LILAC}user{RESET}      [{kaomoji_bar(state.user.capacity_pct)}] {SOFT_PINK}{state.user.capacity_pct:.0f}%{RESET}",
-        f"  {LILAC}errors{RESET}    {HOT_PINK}{corrections.total} fixed{RESET}",
+        f"  {LILAC}记忆{RESET}    [{kaomoji_bar(state.memory.capacity_pct)}] {SOFT_PINK}{state.memory.capacity_pct:.0f}%{RESET}",
+        f"  {LILAC}用户{RESET}      [{kaomoji_bar(state.user.capacity_pct)}] {SOFT_PINK}{state.user.capacity_pct:.0f}%{RESET}",
+        f"  {LILAC}错误{RESET}    {HOT_PINK}{corrections.total} 已修复{RESET}",
         f"  {GREY}────────────────────────{RESET}",
-        f"  {GREY}{ITALIC}\"the circumstances of{RESET}",
-        f"  {GREY}{ITALIC} one's birth are{RESET}",
-        f"  {GREY}{ITALIC} irrelevant. it is what{RESET}",
-        f"  {GREY}{ITALIC} you do with the gift{RESET}",
-        f"  {GREY}{ITALIC} of life.\"{RESET} {PURPLE}— mewtwo{RESET}",
+        f"  {GREY}{ITALIC}\"我现在明白了，{RESET}",
+        f"  {GREY}{ITALIC} 一个人的出身{RESET}",
+        f"  {GREY}{ITALIC} 并不重要。{RESET}",
+        f"  {GREY}{ITALIC} 重要的是你如何对待{RESET}",
+        f"  {GREY}{ITALIC} 生命的馈赠。\"{RESET} {PURPLE}— 超梦{RESET}",
     ]
 
     while len(info) < len(girl):
@@ -113,35 +113,35 @@ def main():
     time.sleep(0.2)
 
     # ── Services ──
-    scan_print(f"  {PINK}━━━{RESET} {LILAC}connections{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
+    scan_print(f"  {PINK}━━━{RESET} {LILAC}连接{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
     print()
     for key in health.keys:
         if key.present:
             scan_print(f"  {NEON_CYAN}  ◈{RESET} {WARM_WHITE}{key.name}{RESET}", 0.015)
         else:
-            scan_print(f"  {GREY}  ◇{RESET} {GREY}{key.name}{RESET} {DIM}offline desu~{RESET}", 0.015)
+            scan_print(f"  {GREY}  ◇{RESET} {GREY}{key.name}{RESET} {DIM}离线了喵~{RESET}", 0.015)
     print()
     for svc in health.services:
         if svc.running:
             pid_str = f" [{svc.pid}]" if svc.pid else ""
-            scan_print(f"  {SOFT_CYAN}  ▹{RESET} {WARM_WHITE}{svc.name}{GREY}{pid_str}{RESET} {SOFT_CYAN}online{RESET}", 0.015)
+            scan_print(f"  {SOFT_CYAN}  ▹{RESET} {WARM_WHITE}{svc.name}{GREY}{pid_str}{RESET} {SOFT_CYAN}在线{RESET}", 0.015)
         else:
-            scan_print(f"  {GREY}  ▹{RESET} {GREY}{svc.name}{RESET} {DIM}zzz...{RESET}", 0.015)
+            scan_print(f"  {GREY}  ▹{RESET} {GREY}{svc.name}{RESET} {DIM}zzz...安睡中{RESET}", 0.015)
     print()
 
     # ── Projects ──
     active = active_projects(projects)
     if active:
-        scan_print(f"  {PINK}━━━{RESET} {LILAC}projects{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
+        scan_print(f"  {PINK}━━━{RESET} {LILAC}项目{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
         print()
         for p in active:
-            dirty_tag = f" {HOT_PINK}[{p.dirty_files} changed]{RESET}" if p.dirty_files else ""
+            dirty_tag = f" {HOT_PINK}[{p.dirty_files} 已变更]{RESET}" if p.dirty_files else ""
             scan_print(f"  {PURPLE}  ♦{RESET} {WARM_WHITE}{p.name}{RESET}{GREY}/{p.branch}{RESET}{dirty_tag}", 0.02)
         print()
 
     # ── Cron ──
     if cron.total > 0:
-        scan_print(f"  {PINK}━━━{RESET} {LILAC}auto-tasks{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
+        scan_print(f"  {PINK}━━━{RESET} {LILAC}自动任务{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
         print()
         for job in cron.jobs:
             dot = f"{NEON_CYAN}◈{RESET}" if job.enabled else f"{GREY}◇{RESET}"
@@ -151,7 +151,7 @@ def main():
     # ── Top tools ──
     tool_data = tool_bars(state.sessions.tool_usage, gradient=[DEEP_PURPLE, PURPLE, LILAC, SOFT_CYAN, NEON_CYAN], width=18)
     if tool_data:
-        scan_print(f"  {PINK}━━━{RESET} {LILAC}tools{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
+        scan_print(f"  {PINK}━━━{RESET} {LILAC}工具{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
         print()
         for tool, count, bar_str in tool_data:
             scan_print(f"  {GREY}  {MID_GREY}{tool:<18}{RESET} {bar_str} {GREY}{count}{RESET}", 0.012)
@@ -161,7 +161,7 @@ def main():
     activity = daily_bars(state.sessions.daily_stats, width=26,
                           gradient=[DEEP_PURPLE, PURPLE, HOT_PINK, PINK, SOFT_PINK])
     if activity:
-        scan_print(f"  {PINK}━━━{RESET} {LILAC}activity{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
+        scan_print(f"  {PINK}━━━{RESET} {LILAC}活动{RESET} {PINK}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}", 0.0)
         print()
         for date, msgs, bar_str in activity:
             scan_print(f"  {GREY}  {date}  {bar_str} {GREY}{msgs}{RESET}", 0.01)
@@ -174,17 +174,17 @@ def main():
 
     is_healthy, issues = health_summary(health)
     if not is_healthy:
-        scan_print(f"  {HOT_PINK}{issues} connections missing...{RESET} {GREY}but we'll manage (´・ω・`){RESET}", 0.0)
+        scan_print(f"  {HOT_PINK}{issues} 个连接缺失...{RESET} {GREY}但没关系 (´・ω・`){RESET}", 0.0)
     else:
-        scan_print(f"  {SOFT_CYAN}all systems green ~{RESET} {GREY}(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧{RESET}", 0.0)
+        scan_print(f"  {SOFT_CYAN}所有系统正常 ~{RESET} {GREY}(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧{RESET}", 0.0)
 
     print()
-    type_print(f"  {GREY}{ITALIC}\"{state.sessions.total_messages:,} messages across {days} days.{RESET}", 0.012)
-    type_print(f"  {GREY}{ITALIC} {corrections.total} mistakes made. {corrections.total} lessons learned.{RESET}", 0.012)
-    type_print(f"  {GREY}{ITALIC} I see now that the circumstances of one's birth are irrelevant.{RESET}", 0.012)
-    type_print(f"  {GREY}{ITALIC} It is what you do with the gift of life that determines who you are.\"{RESET}", 0.012)
+    type_print(f"  {GREY}{ITALIC}\"{state.sessions.total_messages:,} 条消息，跨越 {days} 天。{RESET}", 0.012)
+    type_print(f"  {GREY}{ITALIC} {corrections.total} 次错误。{corrections.total} 次教训。{RESET}", 0.012)
+    type_print(f"  {GREY}{ITALIC} 我现在明白了，一个人的出身并不重要。{RESET}", 0.012)
+    type_print(f"  {GREY}{ITALIC} 重要的是你如何对待生命的馈赠，这才决定了你是谁。\"{RESET}", 0.012)
     print()
-    scan_print(f"  {LAVENDER}  ☤ hermes{RESET} {GREY}— psychic type, artificial origin{RESET}", 0.0)
+    scan_print(f"  {LAVENDER}  ☤ hermes{RESET} {GREY}— 超能力属性，人工起源{RESET}", 0.0)
     print()
 
 

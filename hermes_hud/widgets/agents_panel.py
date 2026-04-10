@@ -1,4 +1,4 @@
-"""Agents panel — live agent processes, cron agents, recent sessions."""
+"""代理面板 — 实时代理进程、定时代理、近期会话。"""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ _ALERT_COLORS = {
 
 
 class AgentsPanel(Widget):
-    """Display live agents, cron agents, and recent session activity."""
+    """显示实时代理、定时代理和近期会话活动。"""
 
     DEFAULT_CSS = """
     AgentsPanel {
@@ -37,20 +37,20 @@ class AgentsPanel(Widget):
     def compose(self) -> ComposeResult:
         lines = []
 
-        # ── Header ──
+        # ── 头部 ──
         live = self.agents.live()
         idle = self.agents.idle()
         pane_hint = ""
         if self.agents.has_tmux:
-            pane_hint = f"  [dim]{len(self.agents.tmux_panes)} panes, {self.agents.matched_pane_count} mapped[/dim]"
+            pane_hint = f"  [dim]{len(self.agents.tmux_panes)} 面板, {self.agents.matched_pane_count} 已映射[/dim]"
         lines.append(
-            f"  [bold]AGENT PROCESSES[/bold]  [dim]{self.agents.live_count} live, {len(idle)} idle[/dim]{pane_hint}"
+            f"  [bold]代理进程[/bold]  [dim]{self.agents.live_count} 活跃, {len(idle)} 空闲[/dim]{pane_hint}"
         )
         lines.append("")
 
-        # ── Operator Queue ──
+        # ── 操作队列 ──
         if self.agents.operator_alerts:
-            lines.append(f"  [bold]OPERATOR QUEUE[/bold]  [dim]{len(self.agents.operator_alerts)} waiting[/dim]")
+            lines.append(f"  [bold]操作队列[/bold]  [dim]{len(self.agents.operator_alerts)} 等待[/dim]")
             lines.append("")
             for alert in self.agents.operator_alerts:
                 color = _ALERT_COLORS.get(alert.alert_type, "dim")
@@ -62,10 +62,10 @@ class AgentsPanel(Widget):
                 )
             lines.append("")
 
-        # ── Live agents ──
+        # ── 活跃代理 ──
         if live:
             for agent in live:
-                uptime_str = f"  [dim]up {agent.uptime}[/dim]" if agent.uptime else ""
+                uptime_str = f"  [dim]运行 {agent.uptime}[/dim]" if agent.uptime else ""
                 cwd_str = f"  [dim]{agent.cwd}[/dim]" if agent.cwd else ""
                 mem_str = f"  [dim]{agent.mem_mb} MB[/dim]" if agent.mem_mb else ""
                 pid_str = f" [dim]\\[{agent.pid}][/dim]" if agent.pid else ""
@@ -73,7 +73,7 @@ class AgentsPanel(Widget):
 
                 lines.append(
                     f"  [green]  ▸[/green] [bold]{agent.name}[/bold]{pid_str}"
-                    f"  [green]alive[/green]{uptime_str}{mem_str}{cwd_str}{jump_str}"
+                    f"  [green]运行中[/green]{uptime_str}{mem_str}{cwd_str}{jump_str}"
                 )
 
                 if agent.cmdline:
@@ -82,40 +82,40 @@ class AgentsPanel(Widget):
                         cmd = cmd[:67] + "..."
                     lines.append(f"  [dim]    {cmd}[/dim]")
         else:
-            lines.append("  [dim]  No agent processes running[/dim]")
+            lines.append("  [dim]  无代理进程运行[/dim]")
 
         lines.append("")
 
-        # ── Idle agents ──
+        # ── 空闲代理 ──
         if idle:
             for agent in idle:
-                lines.append(f"  [dim]  ▸ {agent.name}    not running[/dim]")
+                lines.append(f"  [dim]  ▸ {agent.name}    未运行[/dim]")
             lines.append("")
 
-        # ── Unmatched tmux panes ──
+        # ── 未匹配的 tmux 面板 ──
         unmatched = self.agents.unmatched_interesting_panes
         if unmatched:
             lines.append(
-                f"  [bold]TMUX PANES[/bold]  [dim]{len(self.agents.tmux_panes)} total, {self.agents.matched_pane_count} mapped[/dim]"
+                f"  [bold]TMUX 面板[/bold]  [dim]{len(self.agents.tmux_panes)} 总计, {self.agents.matched_pane_count} 已映射[/dim]"
             )
             lines.append("")
             for pane in unmatched:
                 ref = f"{pane.session_name}:{pane.window_index}.{pane.pane_index}"
-                lines.append(f"  [dim]  {pane.pane_id}  {ref}  {pane.current_command}  (unmatched)[/dim]")
+                lines.append(f"  [dim]  {pane.pane_id}  {ref}  {pane.current_command}  (未匹配)[/dim]")
             lines.append("")
 
-        # ── Cron agents (autonomous) ──
+        # ── 定时代理 (自主任务) ──
         if self.cron.total > 0:
-            lines.append(f"  [bold]AUTONOMOUS JOBS[/bold]  [dim]{self.cron.active} active, {self.cron.paused} paused[/dim]")
+            lines.append(f"  [bold]自主任务[/bold]  [dim]{self.cron.active} 活跃, {self.cron.paused} 已暂停[/dim]")
             lines.append("")
 
             for job in self.cron.jobs:
                 if job.enabled and job.state == "scheduled":
                     dot = "[green]◉[/green]"
-                    status = "[green]active[/green]"
+                    status = "[green]活跃[/green]"
                 elif job.state == "paused" or not job.enabled:
                     dot = "[yellow]○[/yellow]"
-                    status = "[yellow]paused[/yellow]"
+                    status = "[yellow]已暂停[/yellow]"
                 else:
                     dot = "[dim]○[/dim]"
                     status = f"[dim]{job.state}[/dim]"
@@ -131,28 +131,28 @@ class AgentsPanel(Widget):
 
                 last_str = ""
                 if job.last_run_at:
-                    last_str = f"  [dim]last: {job.last_run_at[:16]}[/dim]"
+                    last_str = f"  [dim]上次: {job.last_run_at[:16]}[/dim]"
 
                 err_str = ""
                 if job.last_error:
-                    err_str = "  [bold red]✗ error[/bold red]"
+                    err_str = "  [bold red]✗ 错误[/bold red]"
 
                 lines.append(
                     f"  {dot} [bold]{job.name}[/bold]  {status}"
-                    f"  [dim]every {sched}[/dim]{last_str}{err_str}"
+                    f"  [dim]每 {sched}[/dim]{last_str}{err_str}"
                 )
 
                 if job.deliver and job.deliver != "local":
-                    lines.append(f"  [dim]    → delivers to {job.deliver}[/dim]")
+                    lines.append(f"  [dim]    → 投递至 {job.deliver}[/dim]")
 
                 if job.skills:
-                    lines.append(f"  [dim]    skills: {', '.join(job.skills)}[/dim]")
+                    lines.append(f"  [dim]    技能: {', '.join(job.skills)}[/dim]")
 
             lines.append("")
 
-        # ── Recent sessions ──
+        # ── 近期会话 ──
         if self.agents.recent_sessions:
-            lines.append(f"  [bold]RECENT ACTIVITY[/bold]  [dim]last {len(self.agents.recent_sessions)} sessions[/dim]")
+            lines.append(f"  [bold]近期活动[/bold]  [dim]最近 {len(self.agents.recent_sessions)} 个会话[/dim]")
             lines.append("")
 
             for sess in self.agents.recent_sessions:
@@ -170,24 +170,24 @@ class AgentsPanel(Widget):
                 if sess.started_at:
                     ts = f"{sess.started_at:%m-%d %H:%M}"
 
-                title = sess.title or "untitled"
+                title = sess.title or "无标题"
                 if len(title) > 40:
                     title = title[:37] + "..."
 
                 dur = ""
                 if sess.duration_minutes:
                     if sess.duration_minutes < 1:
-                        dur = " [dim]<1m[/dim]"
+                        dur = " [dim]<1分[/dim]"
                     elif sess.duration_minutes < 60:
-                        dur = f" [dim]{sess.duration_minutes:.0f}m[/dim]"
+                        dur = f" [dim]{sess.duration_minutes:.0f}分[/dim]"
                     else:
                         h = int(sess.duration_minutes // 60)
                         m = int(sess.duration_minutes % 60)
-                        dur = f" [dim]{h}h{m}m[/dim]"
+                        dur = f" [dim]{h}时{m}分[/dim]"
 
-                stats = f"[dim]{sess.message_count} msgs[/dim]"
+                stats = f"[dim]{sess.message_count} 消息[/dim]"
                 if sess.tool_call_count:
-                    stats += f" [dim]{sess.tool_call_count} tools[/dim]"
+                    stats += f" [dim]{sess.tool_call_count} 工具[/dim]"
 
                 lines.append(
                     f"  [dim]{ts}[/dim]  {src_badge:>8}  {title:<42}  {stats}{dur}"

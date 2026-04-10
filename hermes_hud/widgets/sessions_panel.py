@@ -25,18 +25,18 @@ class SessionsPanel(Static):
         self.sessions = sessions
 
     def compose(self) -> ComposeResult:
-        yield Static("[bold]▣ SESSION ACTIVITY[/bold]")
+        yield Static("[bold]▣ 会话活动[/bold]")
         yield Static("")
 
         # Platform breakdown
         sources = self.sessions.by_source()
         source_str = " │ ".join(f"{k}: [bold]{v}[/bold]" for k, v in sorted(sources.items(), key=lambda x: -x[1]))
-        yield Static(f"  Platforms: {source_str}")
-        yield Static(f"  Total tokens: [bold]{self.sessions.total_tokens:,}[/bold]")
+        yield Static(f"  平台: {source_str}")
+        yield Static(f"  总令牌数: [bold]{self.sessions.total_tokens:,}[/bold]")
         yield Static("")
 
         # Daily activity sparkline
-        yield Static("  [bold underline]Daily Activity[/bold underline]")
+        yield Static("  [bold underline]每日活动[/bold underline]")
         if self.sessions.daily_stats:
             max_msgs = max(d.messages for d in self.sessions.daily_stats)
             for ds in self.sessions.daily_stats:
@@ -51,26 +51,26 @@ class SessionsPanel(Static):
                     color = "dim"
                 yield Static(
                     f"  {ds.date} [{color}]{bar}[/{color}] "
-                    f"{ds.messages} msgs / {ds.tool_calls} tools"
+                    f"{ds.messages} 消息 / {ds.tool_calls} 工具"
                 )
 
         yield Static("")
 
         # Recent sessions
-        yield Static("  [bold underline]Recent Sessions[/bold underline]")
+        yield Static("  [bold underline]最近会话[/bold underline]")
         for s in self.sessions.sessions[:8]:
-            title = escape((s.title or "Untitled")[:50])
+            title = escape((s.title or "无标题")[:50])
             yield Static(
                 f"  {s.started_at:%m-%d %H:%M} │ "
                 f"[bold]{title}[/bold] "
-                f"[dim]({s.message_count} msgs, {s.tool_call_count} tools, {s.source})[/dim]"
+                f"[dim]({s.message_count} 消息, {s.tool_call_count} 工具, {s.source})[/dim]"
             )
 
         yield Static("")
 
         # Top tools
         if self.sessions.tool_usage:
-            yield Static("  [bold underline]Top Tools Used[/bold underline]")
+            yield Static("  [bold underline]最常用工具[/bold underline]")
             top_tools = sorted(self.sessions.tool_usage.items(), key=lambda x: -x[1])[:10]
             max_usage = top_tools[0][1] if top_tools else 1
             for tool, count in top_tools:

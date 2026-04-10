@@ -1,4 +1,4 @@
-"""Collect all Hermes HUD data into a single state object."""
+"""收集所有 Hermes HUD 数据到统一状态对象。"""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from .collectors.timeline import build_timeline
 
 
 def collect_all(hermes_dir: str | None = None) -> HUDState:
-    """Collect all data sources into a unified HUD state."""
-    # Config must run first so memory limits are known before parsing memory files
+    """收集所有数据源到统一的 HUD 状态。"""
+    # 配置必须先运行，这样在解析记忆文件之前就知道记忆限制
     config = collect_config(hermes_dir)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -45,52 +45,52 @@ def collect_all(hermes_dir: str | None = None) -> HUDState:
 
 
 def print_summary(state: HUDState):
-    """Quick text dump for testing."""
-    print(f"=== Hermes HUD State (collected {state.collected_at:%Y-%m-%d %H:%M:%S}) ===\n")
+    """快速文本摘要，用于测试。"""
+    print(f"=== Hermes HUD 状态 (采集于 {state.collected_at:%Y-%m-%d %H:%M:%S}) ===\n")
 
-    print(f"◆ Config: {state.config.provider}/{state.config.model} | backend={state.config.backend}")
-    print(f"  toolsets: {', '.join(state.config.toolsets)}")
+    print(f"◆ 配置: {state.config.provider}/{state.config.model} │ 后端={state.config.backend}")
+    print(f"  工具集: {', '.join(state.config.toolsets)}")
     print()
 
-    print(f"◆ Memory: {state.memory.entry_count} entries, {state.memory.total_chars}/{state.memory.max_chars} chars ({state.memory.capacity_pct:.0f}%)")
+    print(f"◆ 记忆: {state.memory.entry_count} 条, {state.memory.total_chars}/{state.memory.max_chars} 字 ({state.memory.capacity_pct:.0f}%)")
     cats = state.memory.count_by_category()
-    print(f"  categories: {cats}")
+    print(f"  分类: {cats}")
     print()
 
-    print(f"◆ User Profile: {state.user.entry_count} entries, {state.user.total_chars}/{state.user.max_chars} chars ({state.user.capacity_pct:.0f}%)")
+    print(f"◆ 用户档案: {state.user.entry_count} 条, {state.user.total_chars}/{state.user.max_chars} 字 ({state.user.capacity_pct:.0f}%)")
     cats = state.user.count_by_category()
-    print(f"  categories: {cats}")
+    print(f"  分类: {cats}")
     print()
 
-    print(f"◆ Skills: {state.skills.total} total ({state.skills.custom_count} custom)")
+    print(f"◆ 技能: {state.skills.total} 总计 ({state.skills.custom_count} 自定义)")
     cat_counts = state.skills.category_counts()
     for cat, count in sorted(cat_counts.items(), key=lambda x: -x[1]):
         print(f"  {cat}: {count}")
-    print(f"  recently modified:")
+    print(f"  最近修改:")
     for s in state.skills.recently_modified(5):
         print(f"    {s.modified_at:%Y-%m-%d %H:%M} | {s.name} ({s.category})")
     print()
 
-    print(f"◆ Sessions: {state.sessions.total_sessions} total, {state.sessions.total_messages} messages, {state.sessions.total_tool_calls} tool calls")
+    print(f"◆ 会话: {state.sessions.total_sessions} 总计, {state.sessions.total_messages} 消息, {state.sessions.total_tool_calls} 工具调用")
     date_range = state.sessions.date_range
     if date_range[0]:
-        print(f"  date range: {date_range[0]:%Y-%m-%d} → {date_range[1]:%Y-%m-%d}")
+        print(f"  日期范围: {date_range[0]:%Y-%m-%d} → {date_range[1]:%Y-%m-%d}")
     sources = state.sessions.by_source()
-    print(f"  platforms: {sources}")
-    print(f"  daily activity:")
+    print(f"  平台: {sources}")
+    print(f"  每日活动:")
     for ds in state.sessions.daily_stats:
         bar = "█" * min(ds.messages // 5, 40)
-        print(f"    {ds.date} | {bar} {ds.messages} msgs")
+        print(f"    {ds.date} | {bar} {ds.messages} 消息")
     print()
 
     if state.sessions.tool_usage:
-        print(f"◆ Top Tools:")
+        print(f"◆ 常用工具:")
         for tool, count in sorted(state.sessions.tool_usage.items(), key=lambda x: -x[1])[:10]:
             print(f"    {tool}: {count}")
         print()
 
-    print(f"◆ Timeline: {len(state.timeline)} events")
-    # Show milestones and recent events
+    print(f"◆ 时间线: {len(state.timeline)} 事件")
+    # 显示里程碑和近期事件
     milestones = [e for e in state.timeline if e.event_type == "milestone"]
     for m in milestones:
         print(f"  {m.icon} {m.timestamp:%Y-%m-%d} {m.title}: {m.detail}")
